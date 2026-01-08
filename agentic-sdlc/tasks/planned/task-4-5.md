@@ -1,6 +1,6 @@
 # Task ID: 4.5
 # Title: Integrate surcharge calculation with Stripe
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 30min
@@ -38,21 +38,21 @@ Verify surcharge calculation is accurate and consistent throughout payment flow.
 Inconsistent surcharge calculation or storage could lead to financial discrepancies or user confusion.
 
 ## Acceptance Criteria
-- [ ] Surcharge calculated before creating payment intent
-- [ ] Surcharge metadata stored with payment intent
-- [ ] Surcharge included in payment confirmation stored data
-- [ ] Helper function exists to get surcharge from payment intent metadata
-- [ ] End-to-end flow tested with surcharge calculation
-- [ ] Surcharge calculation is accurate throughout flow
-- [ ] Surcharge data accessible for UI display (preparation for Epic 5)
+- [x] Surcharge calculated before creating payment intent
+- [x] Surcharge metadata stored with payment intent
+- [x] Surcharge included in payment confirmation stored data
+- [x] Helper function exists to get surcharge from payment intent metadata
+- [x] End-to-end flow tested with surcharge calculation
+- [x] Surcharge calculation is accurate throughout flow
+- [x] Surcharge data accessible for UI display (preparation for Epic 5)
 
 ## Definition of Done
-- [ ] Surcharge integration verified in payment intent creation
-- [ ] Surcharge metadata stored correctly
-- [ ] Surcharge included in confirmation data
-- [ ] Helper function created
-- [ ] End-to-end flow tested
-- [ ] All acceptance criteria met
+- [x] Surcharge integration verified in payment intent creation
+- [x] Surcharge metadata stored correctly
+- [x] Surcharge included in confirmation data
+- [x] Helper function created
+- [x] End-to-end flow tested
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: Surcharge calculated correctly, stored in metadata, accessible throughout flow, 0 calculation errors
@@ -68,5 +68,5 @@ Final integration step for Stripe + surcharge
 Completes integration of surcharge calculation with Stripe payment processing
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
