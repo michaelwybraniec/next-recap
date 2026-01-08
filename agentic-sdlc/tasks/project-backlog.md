@@ -27,13 +27,13 @@
 - [x] [Task 3.4: Implement memory-efficient storage algorithm](tasks/planned/task-3-4.md)
 - [x] [Task 3.5: Create TypeScript types for nested structures](tasks/planned/task-3-5.md)
 
-### [ ] [Epic 4: Stripe payment integration](tasks/planned/epic-4.md)
+### [x] [Epic 4: Stripe payment integration](tasks/planned/epic-4.md)
 **Tasks:**
-- [ ] [Task 4.1: Setup Stripe API routes (Next.js API routes)](tasks/planned/task-4-1.md)
-- [ ] [Task 4.2: Create payment intent with surcharge](tasks/planned/task-4-2.md)
-- [ ] [Task 4.3: Implement payment confirmation handler](tasks/planned/task-4-3.md)
-- [ ] [Task 4.4: Add error handling for Stripe API](tasks/planned/task-4-4.md)
-- [ ] [Task 4.5: Integrate surcharge calculation with Stripe](tasks/planned/task-4-5.md)
+- [x] [Task 4.1: Setup Stripe API routes (Next.js API routes)](tasks/planned/task-4-1.md)
+- [x] [Task 4.2: Create payment intent with surcharge](tasks/planned/task-4-2.md)
+- [x] [Task 4.3: Implement payment confirmation handler](tasks/planned/task-4-3.md)
+- [x] [Task 4.4: Add error handling for Stripe API](tasks/planned/task-4-4.md)
+- [x] [Task 4.5: Integrate surcharge calculation with Stripe](tasks/planned/task-4-5.md)
 
 ### [ ] [Epic 5: Clean UI for checkout with transparent fee breakdown](tasks/planned/epic-5.md)
 **Tasks:**
@@ -71,6 +71,13 @@
   - [x] Task 3.3: Implement memory-efficient loading algorithm
   - [x] Task 3.4: Implement memory-efficient storage algorithm
   - [x] Task 3.5: Create TypeScript types for nested structures
+
+- [x] Epic 4: Stripe payment integration
+  - [x] Task 4.1: Setup Stripe API routes (Next.js API routes)
+  - [x] Task 4.2: Create payment intent with surcharge
+  - [x] Task 4.3: Implement payment confirmation handler
+  - [x] Task 4.4: Add error handling for Stripe API
+  - [x] Task 4.5: Integrate surcharge calculation with Stripe
 
 ---
 
