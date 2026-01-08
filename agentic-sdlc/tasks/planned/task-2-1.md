@@ -1,6 +1,6 @@
 # Task ID: 2.1
 # Title: Define TypeScript interfaces for surcharge types
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 30min
@@ -50,22 +50,22 @@ No security concerns. Type definitions are compile-time only.
 Incorrect type definitions could cause runtime errors or incorrect calculations.
 
 ## Acceptance Criteria
-- [ ] `types/surcharge.ts` file exists
-- [ ] `PaymentMethod` type is defined with all 5 payment methods
-- [ ] `CountryCode` type is defined
-- [ ] `CountryRule` interface is defined with `allowSurcharge` and `legalNote` fields
-- [ ] `SurchargeResult` interface is defined with `amount`, `label`, `legalNote`, and `applied` fields
-- [ ] All types are exported
-- [ ] `npm run build` succeeds with no TypeScript errors
-- [ ] Types can be imported in other modules
+- [x] `types/surcharge.ts` file exists
+- [x] `PaymentMethod` type is defined with all 5 payment methods
+- [x] `CountryCode` type is defined
+- [x] `CountryRule` interface is defined with `allowSurcharge` and `legalNote` fields
+- [x] `SurchargeResult` interface is defined with `amount`, `label`, `legalNote`, and `applied` fields
+- [x] All types are exported
+- [x] `npm run build` succeeds with no TypeScript errors
+- [x] Types can be imported in other modules
 
 ## Definition of Done
-- [ ] Type definitions file created
-- [ ] All required types and interfaces defined
-- [ ] Types are properly exported
-- [ ] TypeScript compilation succeeds
-- [ ] Types can be imported and used
-- [ ] All acceptance criteria met
+- [x] Type definitions file created
+- [x] All required types and interfaces defined
+- [x] Types are properly exported
+- [x] TypeScript compilation succeeds
+- [x] Types can be imported and used
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: File exists, types defined, exports work, 0 TypeScript errors
@@ -80,5 +80,5 @@ Foundation for type-safe surcharge calculation
 Establishes type safety foundation for entire surcharge calculation system
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
