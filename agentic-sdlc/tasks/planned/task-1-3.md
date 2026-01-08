@@ -33,5 +33,5 @@ Install Stripe SDK and configure for both client and server-side usage.
 Required for payment integration in Epic 4
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
