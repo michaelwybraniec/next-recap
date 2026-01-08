@@ -1,6 +1,6 @@
 # Task ID: 2.4
 # Title: Create country rule constants/data structure
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: medium
 # Owner: Dev Team
 # Estimated Effort: 30min
@@ -43,22 +43,22 @@ No security concerns. Configuration data is static and type-safe.
 Inefficient data structure could impact performance. Ensure O(1) lookup complexity.
 
 ## Acceptance Criteria
-- [ ] `lib/surcharge/config.ts` file exists
-- [ ] `EU_COUNTRIES` constant is defined (or moved from task 2.2)
-- [ ] `PAYMENT_METHOD_CONFIG` constant is defined
-- [ ] All 5 payment methods have configuration entries
-- [ ] Configuration includes: type, rate/amount, label for each method
-- [ ] Data structure supports O(1) lookups (Map or object)
-- [ ] Configuration is type-safe
-- [ ] Configuration can be imported and used in calculator
+- [x] `lib/surcharge/config.ts` file exists
+- [x] `EU_COUNTRIES` constant is defined (or moved from task 2.2)
+- [x] `PAYMENT_METHOD_CONFIG` constant is defined
+- [x] All 5 payment methods have configuration entries
+- [x] Configuration includes: type, rate/amount, label for each method
+- [x] Data structure supports O(1) lookups (Map or object)
+- [x] Configuration is type-safe
+- [x] Configuration can be imported and used in calculator
 
 ## Definition of Done
-- [ ] Configuration file created
-- [ ] All payment methods configured
-- [ ] Efficient data structure used
-- [ ] TypeScript types are correct
-- [ ] Configuration is exportable
-- [ ] All acceptance criteria met
+- [x] Configuration file created
+- [x] All payment methods configured
+- [x] Efficient data structure used
+- [x] TypeScript types are correct
+- [x] Configuration is exportable
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: All methods configured, efficient lookups, type-safe, 0 TypeScript errors
@@ -74,5 +74,5 @@ Prepares for efficient data structure work in Epic 3
 Provides centralized, efficient configuration for payment method surcharges
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
