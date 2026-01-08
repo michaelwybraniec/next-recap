@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { calculateSurcharge } from '@/lib/surcharge/calculator';
+import { handleStripeError } from '@/lib/stripe/errors';
 import type { PaymentMethod, CountryCode } from '@/types/surcharge';
 
 // Mark route as dynamic to prevent static generation
@@ -117,11 +118,10 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(response, { status: 201 });
   } catch (error) {
-    // Error handling will be improved in Task 4.4
-    console.error('Error creating payment intent:', error);
+    const errorResponse = handleStripeError(error);
     return NextResponse.json(
-      { error: 'Failed to create payment intent. Please try again.' },
-      { status: 500 }
+      { error: errorResponse.message, code: errorResponse.code, type: errorResponse.type },
+      { status: errorResponse.statusCode }
     );
   }
 }

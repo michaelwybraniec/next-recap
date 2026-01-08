@@ -6,6 +6,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
+import { handleStripeError } from '@/lib/stripe/errors';
 import { createEfficientStorage } from '@/lib/data/storage';
 import type { PaymentMetadata } from '@/types/payment-metadata';
 
@@ -103,11 +104,10 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(response, { status: 200 });
   } catch (error) {
-    // Error handling will be improved in Task 4.4
-    console.error('Error confirming payment:', error);
+    const errorResponse = handleStripeError(error);
     return NextResponse.json(
-      { error: 'Failed to confirm payment. Please try again.' },
-      { status: 500 }
+      { error: errorResponse.message, code: errorResponse.code, type: errorResponse.type },
+      { status: errorResponse.statusCode }
     );
   }
 }
