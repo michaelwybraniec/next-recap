@@ -1,6 +1,6 @@
 # Task ID: 2.2
 # Title: Implement getCountryRule() function (EU restrictions)
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 45min
@@ -36,25 +36,25 @@ Legal compliance is critical. Incorrect EU rule implementation could violate PSD
 Incorrect EU restriction logic could lead to legal compliance issues or incorrect surcharge application.
 
 ## Acceptance Criteria
-- [ ] `lib/surcharge/country-rules.ts` file exists
-- [ ] `EU_COUNTRIES` constant includes all 8 EU countries: `['FR', 'DE', 'ES', 'IT', 'NL', 'BE', 'FI', 'PT']`
-- [ ] `getCountryRule()` function is implemented
-- [ ] Function returns `allowSurcharge: false` for EU countries
-- [ ] Function returns `allowSurcharge: true` for non-EU countries
-- [ ] Legal notes are appropriate for each case
-- [ ] Invalid country codes are handled gracefully
-- [ ] JSDoc comments explain EU PSD2 compliance
-- [ ] TypeScript types are correct
+- [x] `lib/surcharge/country-rules.ts` file exists
+- [x] `EU_COUNTRIES` constant includes all 8 EU countries: `['FR', 'DE', 'ES', 'IT', 'NL', 'BE', 'FI', 'PT']`
+- [x] `getCountryRule()` function is implemented
+- [x] Function returns `allowSurcharge: false` for EU countries
+- [x] Function returns `allowSurcharge: true` for non-EU countries
+- [x] Legal notes are appropriate for each case
+- [x] Invalid country codes are handled gracefully
+- [x] JSDoc comments explain EU PSD2 compliance
+- [x] TypeScript types are correct
 
 ## Definition of Done
-- [ ] Country rules file created
-- [ ] EU countries constant defined
-- [ ] `getCountryRule()` function implemented
-- [ ] EU restrictions correctly enforced
-- [ ] Edge cases handled
-- [ ] Documentation added (JSDoc)
-- [ ] All acceptance criteria met
-- [ ] Legal compliance verified
+- [x] Country rules file created
+- [x] EU countries constant defined
+- [x] `getCountryRule()` function implemented
+- [x] EU restrictions correctly enforced
+- [x] Edge cases handled
+- [x] Documentation added (JSDoc)
+- [x] All acceptance criteria met
+- [x] Legal compliance verified
 
 ## Measurable Outcomes
 - **Verification Criteria**: Function returns correct rules for EU/non-EU, handles invalid codes, 0 TypeScript errors
@@ -70,5 +70,5 @@ Reference: `../docs/surcharge-eur.md` lines 78-87
 Ensures legal compliance with EU PSD2 regulations for payment surcharges
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
