@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import FeeBreakdown from '@/components/FeeBreakdown';
 
 /**
  * Checkout page component
@@ -116,25 +117,13 @@ export default function CheckoutPage() {
             </select>
           </div>
 
-          {/* Fee Breakdown Section (Placeholder for Task 5.2) */}
-          <div className="mb-6 border-t border-gray-200 pt-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">
-              Fee Breakdown
-            </h2>
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Base Amount</span>
-                <span>€{amount || '0.00'}</span>
-              </div>
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Surcharge</span>
-                <span>€0.00</span>
-              </div>
-              <div className="flex justify-between text-lg font-semibold text-gray-900 pt-2 border-t border-gray-200">
-                <span>Total</span>
-                <span>€{amount || '0.00'}</span>
-              </div>
-            </div>
+          {/* Fee Breakdown Section */}
+          <div className="mb-6">
+            <FeeBreakdown
+              baseAmount={parseFloat(amount) || 0}
+              surcharge={null}
+              currency="EUR"
+            />
           </div>
 
           {/* Pay Button */}
