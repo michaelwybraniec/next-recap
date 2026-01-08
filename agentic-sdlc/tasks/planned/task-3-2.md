@@ -1,6 +1,6 @@
 # Task ID: 3.2
 # Title: Design data structure for surcharge rules hierarchy
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 1h
@@ -47,22 +47,22 @@ No security concerns. Data structure is for configuration only.
 Inefficient hierarchy could impact lookup performance. Ensure O(1) or O(log n) complexity.
 
 ## Acceptance Criteria
-- [ ] `lib/surcharge/rules-hierarchy.ts` file exists
-- [ ] Hierarchical structure designed (Map-based or tree-based)
-- [ ] Structure supports country → payment method → fee config lookup
-- [ ] Lookup complexity is O(1) or O(log n)
-- [ ] Structure supports efficient iteration over rules
-- [ ] Time/space complexity documented
-- [ ] TypeScript types are correct
-- [ ] Structure can be used in calculator
+- [x] `lib/surcharge/rules-hierarchy.ts` file exists
+- [x] Hierarchical structure designed (Map-based or tree-based)
+- [x] Structure supports country → payment method → fee config lookup
+- [x] Lookup complexity is O(1) or O(log n)
+- [x] Structure supports efficient iteration over rules
+- [x] Time/space complexity documented
+- [x] TypeScript types are correct
+- [x] Structure can be used in calculator
 
 ## Definition of Done
-- [ ] Rules hierarchy file created
-- [ ] Hierarchical structure implemented
-- [ ] Efficient lookup performance achieved
-- [ ] Complexity analysis documented
-- [ ] TypeScript types correct
-- [ ] All acceptance criteria met
+- [x] Rules hierarchy file created
+- [x] Hierarchical structure implemented
+- [x] Efficient lookup performance achieved
+- [x] Complexity analysis documented
+- [x] TypeScript types correct
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Quantitative Metrics**: Lookup time O(1) or O(log n), memory usage optimized
@@ -78,5 +78,5 @@ Demonstrates advanced data structure knowledge
 Shows expertise in designing efficient hierarchical data structures for rule-based systems
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
