@@ -1,6 +1,6 @@
 # Task ID: 4.2
 # Title: Create payment intent with surcharge
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 1h
@@ -50,24 +50,24 @@ Implement API endpoint to create Stripe payment intent with surcharge included i
 Incorrect surcharge calculation or amount handling could result in financial discrepancies or payment failures.
 
 ## Acceptance Criteria
-- [ ] `app/api/payments/create-intent/route.ts` handler exists
-- [ ] Request body accepts: amount, currency, paymentMethod, countryCode
-- [ ] `calculateSurcharge()` is called to get surcharge amount
-- [ ] Total amount calculated correctly: `baseAmount + surchargeAmount`
-- [ ] Stripe PaymentIntent created with total amount in cents
-- [ ] PaymentIntent metadata includes: baseAmount, surchargeAmount, paymentMethod, countryCode
-- [ ] Client secret is returned to frontend
-- [ ] Errors are handled appropriately
-- [ ] Amount conversion to cents is correct
+- [x] `app/api/payments/create-intent/route.ts` handler exists
+- [x] Request body accepts: amount, currency, paymentMethod, countryCode
+- [x] `calculateSurcharge()` is called to get surcharge amount
+- [x] Total amount calculated correctly: `baseAmount + surchargeAmount`
+- [x] Stripe PaymentIntent created with total amount in cents
+- [x] PaymentIntent metadata includes: baseAmount, surchargeAmount, paymentMethod, countryCode
+- [x] Client secret is returned to frontend
+- [x] Errors are handled appropriately
+- [x] Amount conversion to cents is correct
 
 ## Definition of Done
-- [ ] Payment intent endpoint implemented
-- [ ] Surcharge calculation integrated
-- [ ] PaymentIntent created with correct amount
-- [ ] Metadata stored correctly
-- [ ] Client secret returned
-- [ ] Error handling implemented
-- [ ] All acceptance criteria met
+- [x] Payment intent endpoint implemented
+- [x] Surcharge calculation integrated
+- [x] PaymentIntent created with correct amount
+- [x] Metadata stored correctly
+- [x] Client secret returned
+- [x] Error handling implemented
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: PaymentIntent created, surcharge included, metadata stored, client secret returned, 0 calculation errors
@@ -83,5 +83,5 @@ Core payment creation logic
 Core business logic for payment processing with accurate surcharge calculation
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
