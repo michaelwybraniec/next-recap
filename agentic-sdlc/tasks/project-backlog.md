@@ -11,13 +11,13 @@
 - [x] [Task 1.5: Create project folder structure](tasks/planned/task-1-5.md)
 - [x] [Task 1.6: Configure environment variables](tasks/planned/task-1-6.md)
 
-### [ ] [Epic 2: Payment surcharge calculation engine (country-based rules from EUR guide)](tasks/planned/epic-2.md)
+### [x] [Epic 2: Payment surcharge calculation engine (country-based rules from EUR guide)](tasks/planned/epic-2.md)
 **Tasks:**
-- [ ] [Task 2.1: Define TypeScript interfaces for surcharge types](tasks/planned/task-2-1.md)
-- [ ] [Task 2.2: Implement getCountryRule() function (EU restrictions)](tasks/planned/task-2-2.md)
-- [ ] [Task 2.3: Implement calculateSurcharge() function (all payment methods)](tasks/planned/task-2-3.md)
-- [ ] [Task 2.4: Create country rule constants/data structure](tasks/planned/task-2-4.md)
-- [ ] [Task 2.5: Create unit tests for surcharge calculations](tasks/planned/task-2-5.md)
+- [x] [Task 2.1: Define TypeScript interfaces for surcharge types](tasks/planned/task-2-1.md)
+- [x] [Task 2.2: Implement getCountryRule() function (EU restrictions)](tasks/planned/task-2-2.md)
+- [x] [Task 2.3: Implement calculateSurcharge() function (all payment methods)](tasks/planned/task-2-3.md)
+- [x] [Task 2.4: Create country rule constants/data structure](tasks/planned/task-2-4.md)
+- [x] [Task 2.5: Create unit tests for surcharge calculations](tasks/planned/task-2-5.md)
 
 ### [ ] [Epic 3: Efficient data structure design for nested field storage](tasks/planned/epic-3.md)
 **Tasks:**
@@ -57,6 +57,13 @@
   - [x] Task 1.4: Setup ESLint and Prettier
   - [x] Task 1.5: Create project folder structure
   - [x] Task 1.6: Configure environment variables
+
+- [x] Epic 2: Payment surcharge calculation engine (country-based rules from EUR guide)
+  - [x] Task 2.1: Define TypeScript interfaces for surcharge types
+  - [x] Task 2.2: Implement getCountryRule() function (EU restrictions)
+  - [x] Task 2.3: Implement calculateSurcharge() function (all payment methods)
+  - [x] Task 2.4: Create country rule constants/data structure
+  - [x] Task 2.5: Create unit tests for surcharge calculations
 
 ---
 
