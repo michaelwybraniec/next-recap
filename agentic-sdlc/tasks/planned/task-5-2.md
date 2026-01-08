@@ -1,0 +1,43 @@
+# Task ID: 5.2
+# Title: Build fee breakdown display component
+# Status: [ ] Pending
+# Priority: high
+# Owner: Dev Team
+# Estimated Effort: 1h
+# Epic: Epic 5
+
+## Description
+Create component to display transparent fee breakdown showing base amount, surcharge, and total.
+
+**Tasks**:
+- Create `components/checkout/FeeBreakdown.tsx` component
+- Display breakdown:
+  - Base amount: €X.XX
+  - Surcharge fee: €X.XX (with label, e.g., "Credit Card Fee (2.5%)")
+  - Legal note (if applicable, e.g., "Surcharge banned under EU PSD2")
+  - Total: €X.XX
+- Style with clear visual hierarchy
+- Show/hide surcharge based on whether it's applied
+- Display legal notes prominently when surcharge is banned
+- Use proper TypeScript types for props
+- Make it accessible
+
+**Verification**: Fee breakdown displays correctly, all information is clear and transparent
+
+## Dependencies
+- [ ] Task 5.1
+- [ ] Task 2.3
+
+## Testing Instructions
+- Test with different surcharge amounts
+- Test with EU countries (should show legal note)
+- Test with no surcharge (transfer method)
+- Verify formatting is correct (€ symbol, 2 decimal places)
+- Check accessibility (screen readers, etc.)
+
+## Notes
+Key component for transparency requirement
+
+## Completed
+[ ] Pending / [x] Completed
+
