@@ -32,5 +32,5 @@ Create organized folder structure for the payment app.
 Foundation for organized codebase
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
