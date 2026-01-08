@@ -1,6 +1,6 @@
 # Task ID: 2.3
 # Title: Implement calculateSurcharge() function (all payment methods)
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 1h
@@ -46,30 +46,30 @@ Financial calculations must be accurate. Incorrect surcharge calculation could l
 Calculation errors could result in incorrect charges to customers or revenue loss. Edge cases must be thoroughly tested.
 
 ## Acceptance Criteria
-- [ ] `lib/surcharge/calculator.ts` file exists
-- [ ] `calculateSurcharge()` function is implemented with correct signature
-- [ ] Credit card surcharge: 2.5% (banned in EU)
-- [ ] Debit card surcharge: 1% (banned in EU)
-- [ ] PayPal surcharge: €0.35 flat fee
-- [ ] Cash surcharge: €5 for amounts > €1000
-- [ ] Transfer surcharge: €0 (no surcharge)
-- [ ] EU restrictions are enforced via `getCountryRule()`
-- [ ] Percentage fees calculated correctly
-- [ ] Flat fees applied correctly
-- [ ] Conditional fees (cash threshold) work correctly
-- [ ] Amounts rounded to 2 decimal places
-- [ ] All payment methods return proper labels
-- [ ] Legal notes included in results
+- [x] `lib/surcharge/calculator.ts` file exists
+- [x] `calculateSurcharge()` function is implemented with correct signature
+- [x] Credit card surcharge: 2.5% (banned in EU)
+- [x] Debit card surcharge: 1% (banned in EU)
+- [x] PayPal surcharge: €0.35 flat fee
+- [x] Cash surcharge: €5 for amounts > €1000
+- [x] Transfer surcharge: €0 (no surcharge)
+- [x] EU restrictions are enforced via `getCountryRule()`
+- [x] Percentage fees calculated correctly
+- [x] Flat fees applied correctly
+- [x] Conditional fees (cash threshold) work correctly
+- [x] Amounts rounded to 2 decimal places
+- [x] All payment methods return proper labels
+- [x] Legal notes included in results
 
 ## Definition of Done
-- [ ] Calculator function implemented
-- [ ] All 5 payment methods supported
-- [ ] EU restrictions enforced
-- [ ] Percentage, flat, and conditional fees work
-- [ ] Rounding to 2 decimal places implemented
-- [ ] Edge cases handled
-- [ ] All acceptance criteria met
-- [ ] Function matches reference implementation
+- [x] Calculator function implemented
+- [x] All 5 payment methods supported
+- [x] EU restrictions enforced
+- [x] Percentage, flat, and conditional fees work
+- [x] Rounding to 2 decimal places implemented
+- [x] Edge cases handled
+- [x] All acceptance criteria met
+- [x] Function matches reference implementation
 
 ## Measurable Outcomes
 - **Verification Criteria**: All payment methods calculate correctly, EU restrictions enforced, rounding works, 0 calculation errors
@@ -85,5 +85,5 @@ Reference: `../docs/surcharge-eur.md` lines 89-138
 Core business logic for surcharge calculation. Ensures accurate and legally compliant fee calculation.
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 
