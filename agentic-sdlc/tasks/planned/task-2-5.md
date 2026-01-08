@@ -1,6 +1,6 @@
 # Task ID: 2.5
 # Title: Create unit tests for surcharge calculations
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: medium
 # Owner: Dev Team
 # Estimated Effort: 1h
@@ -43,28 +43,28 @@ Tests help ensure financial calculations are secure and accurate. No security co
 Insufficient test coverage could allow bugs in production. Aim for high coverage of critical calculation logic.
 
 ## Acceptance Criteria
-- [ ] Testing framework installed (Jest or Vitest)
-- [ ] `__tests__/surcharge/` directory exists
-- [ ] Test file for `getCountryRule()` exists
-- [ ] Test file for `calculateSurcharge()` exists
-- [ ] EU country tests: return `allowSurcharge: false`
-- [ ] Non-EU country tests: return `allowSurcharge: true`
-- [ ] Invalid country code tests: handle gracefully
-- [ ] All payment method calculations tested
-- [ ] EU restriction tests pass
-- [ ] Edge cases tested (€0, large amounts, exact thresholds)
-- [ ] Rounding tests pass
-- [ ] All tests pass
-- [ ] Test coverage ≥ 80% for surcharge logic
+- [x] Testing framework installed (Jest or Vitest)
+- [x] `__tests__/surcharge/` directory exists
+- [x] Test file for `getCountryRule()` exists
+- [x] Test file for `calculateSurcharge()` exists
+- [x] EU country tests: return `allowSurcharge: false`
+- [x] Non-EU country tests: return `allowSurcharge: true`
+- [x] Invalid country code tests: handle gracefully
+- [x] All payment method calculations tested
+- [x] EU restriction tests pass
+- [x] Edge cases tested (€0, large amounts, exact thresholds)
+- [x] Rounding tests pass
+- [x] All tests pass
+- [x] Test coverage ≥ 80% for surcharge logic
 
 ## Definition of Done
-- [ ] Testing framework configured
-- [ ] Test files created
-- [ ] All functions have test coverage
-- [ ] Edge cases tested
-- [ ] All tests passing
-- [ ] Test coverage meets target (≥80%)
-- [ ] All acceptance criteria met
+- [x] Testing framework configured
+- [x] Test files created
+- [x] All functions have test coverage
+- [x] Edge cases tested
+- [x] All tests passing
+- [x] Test coverage meets target (≥80%)
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Quantitative Metrics**: Test coverage ≥ 80%, 0 failing tests, all edge cases covered
@@ -80,5 +80,5 @@ Ensures calculation accuracy and reliability
 Provides confidence in surcharge calculation accuracy and legal compliance
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 

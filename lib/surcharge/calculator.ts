@@ -43,16 +43,6 @@ export function calculateSurcharge(
   // Get country rule to check if surcharge is allowed
   const { allowSurcharge, legalNote } = getCountryRule(countryCode);
 
-  // If surcharge is not allowed (e.g., EU countries for consumer cards), return zero
-  if (!allowSurcharge) {
-    return {
-      amount: 0,
-      label: 'No surcharge (legal restriction)',
-      legalNote,
-      applied: false,
-    };
-  }
-
   let surcharge = 0;
   let label = '';
   let applied = false;
@@ -60,12 +50,30 @@ export function calculateSurcharge(
   // Calculate surcharge based on payment method
   switch (method) {
     case 'credit_card':
+      // EU ban applies to credit cards
+      if (!allowSurcharge) {
+        return {
+          amount: 0,
+          label: 'No surcharge (legal restriction)',
+          legalNote,
+          applied: false,
+        };
+      }
       surcharge = amountEUR * 0.025; // 2.5%
       label = 'Credit Card Fee (2.5%)';
       applied = true;
       break;
 
     case 'debit_card':
+      // EU ban applies to debit cards
+      if (!allowSurcharge) {
+        return {
+          amount: 0,
+          label: 'No surcharge (legal restriction)',
+          legalNote,
+          applied: false,
+        };
+      }
       surcharge = amountEUR * 0.01; // 1%
       label = 'Debit Card Fee (1%)';
       applied = true;
