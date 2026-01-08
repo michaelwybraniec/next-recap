@@ -1,6 +1,6 @@
 # Epic ID: 1
 # Title: Project setup & configuration (Next.js, TypeScript, Stripe)
-# Status: [ ] Pending
+# Status: [x] Completed
 # Priority: high
 # Owner: Dev Team
 # Estimated Effort: 4h
@@ -17,7 +17,7 @@ Project setup & configuration (Next.js, TypeScript, Stripe) - This epic focuses 
 - [x] [Task 1.3: Install and configure Stripe SDK](task-1-3.md)
 - [x] [Task 1.4: Setup ESLint and Prettier](task-1-4.md)
 - [x] [Task 1.5: Create project folder structure](task-1-5.md)
-- [ ] [Task 1.6: Configure environment variables](task-1-6.md)
+- [x] [Task 1.6: Configure environment variables](task-1-6.md)
 
 ## Testing Instructions
 Verify that this epic meets the requirements: Next.js project runs, TypeScript strict mode enabled, Stripe SDK installed, linting works, folder structure created, environment variables configured.
@@ -26,5 +26,5 @@ Verify that this epic meets the requirements: Next.js project runs, TypeScript s
 Epic 1 of 5: Project setup & configuration
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 

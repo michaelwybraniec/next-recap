@@ -33,5 +33,5 @@ Setup environment variables for Stripe keys and configuration.
 Required for Stripe integration
 
 ## Completed
-[ ] Pending / [x] Completed
+[x] Completed
 

@@ -2,14 +2,14 @@
 
 ## Epics
 
-### [ ] [Epic 1: Project setup & configuration (Next.js, TypeScript, Stripe)](tasks/planned/epic-1.md)
+### [x] [Epic 1: Project setup & configuration (Next.js, TypeScript, Stripe)](tasks/planned/epic-1.md)
 **Tasks:**
 - [x] [Task 1.1: Initialize Next.js project with TypeScript](tasks/planned/task-1-1.md)
 - [x] [Task 1.2: Configure TypeScript strict mode](tasks/planned/task-1-2.md)
 - [x] [Task 1.3: Install and configure Stripe SDK](tasks/planned/task-1-3.md)
 - [x] [Task 1.4: Setup ESLint and Prettier](tasks/planned/task-1-4.md)
 - [x] [Task 1.5: Create project folder structure](tasks/planned/task-1-5.md)
-- [ ] [Task 1.6: Configure environment variables](tasks/planned/task-1-6.md)
+- [x] [Task 1.6: Configure environment variables](tasks/planned/task-1-6.md)
 
 ### [ ] [Epic 2: Payment surcharge calculation engine (country-based rules from EUR guide)](tasks/planned/epic-2.md)
 **Tasks:**
@@ -50,7 +50,13 @@
 
 ## Completed Tasks
 
-*No completed tasks yet*
+- [x] Epic 1: Project setup & configuration (Next.js, TypeScript, Stripe)
+  - [x] Task 1.1: Initialize Next.js project with TypeScript
+  - [x] Task 1.2: Configure TypeScript strict mode
+  - [x] Task 1.3: Install and configure Stripe SDK
+  - [x] Task 1.4: Setup ESLint and Prettier
+  - [x] Task 1.5: Create project folder structure
+  - [x] Task 1.6: Configure environment variables
 
 ---
 

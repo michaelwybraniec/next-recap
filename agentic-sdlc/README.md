@@ -34,13 +34,22 @@ It provides a clear structure for onboarding, collaboration, and handoff between
 
 ## 🚀 Current Status
 
-**Epic 1: Project setup & configuration** - In Progress
+**Epic 1: Project setup & configuration** - ✅ Completed
 - ✅ Task 1.1: Next.js project initialized with TypeScript
-- ⏳ Task 1.2: Configure TypeScript strict mode (next)
-- ⏳ Task 1.3: Install and configure Stripe SDK
-- ⏳ Task 1.4: Setup ESLint and Prettier
-- ⏳ Task 1.5: Create project folder structure
-- ⏳ Task 1.6: Configure environment variables
+- ✅ Task 1.2: Configure TypeScript strict mode
+- ✅ Task 1.3: Install and configure Stripe SDK
+- ✅ Task 1.4: Setup ESLint and Prettier
+- ✅ Task 1.5: Create project folder structure
+- ✅ Task 1.6: Configure environment variables
+
+## 🔐 Environment Variables
+
+This project requires the following environment variables (see `.env.example`):
+
+- `STRIPE_SECRET_KEY` - Stripe secret key for server-side operations
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Stripe publishable key for client-side operations
+
+Copy `.env.example` to `.env.local` and add your actual Stripe keys.
 
 ## 🔄 Zenflow Methodology Reference
 
