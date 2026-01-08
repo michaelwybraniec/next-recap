@@ -19,13 +19,13 @@
 - [x] [Task 2.4: Create country rule constants/data structure](tasks/planned/task-2-4.md)
 - [x] [Task 2.5: Create unit tests for surcharge calculations](tasks/planned/task-2-5.md)
 
-### [ ] [Epic 3: Efficient data structure design for nested field storage](tasks/planned/epic-3.md)
+### [x] [Epic 3: Efficient data structure design for nested field storage](tasks/planned/epic-3.md)
 **Tasks:**
-- [ ] [Task 3.1: Design data structure for payment metadata (deep nested)](tasks/planned/task-3-1.md)
-- [ ] [Task 3.2: Design data structure for surcharge rules hierarchy](tasks/planned/task-3-2.md)
-- [ ] [Task 3.3: Implement memory-efficient loading algorithm](tasks/planned/task-3-3.md)
-- [ ] [Task 3.4: Implement memory-efficient storage algorithm](tasks/planned/task-3-4.md)
-- [ ] [Task 3.5: Create TypeScript types for nested structures](tasks/planned/task-3-5.md)
+- [x] [Task 3.1: Design data structure for payment metadata (deep nested)](tasks/planned/task-3-1.md)
+- [x] [Task 3.2: Design data structure for surcharge rules hierarchy](tasks/planned/task-3-2.md)
+- [x] [Task 3.3: Implement memory-efficient loading algorithm](tasks/planned/task-3-3.md)
+- [x] [Task 3.4: Implement memory-efficient storage algorithm](tasks/planned/task-3-4.md)
+- [x] [Task 3.5: Create TypeScript types for nested structures](tasks/planned/task-3-5.md)
 
 ### [ ] [Epic 4: Stripe payment integration](tasks/planned/epic-4.md)
 **Tasks:**
@@ -64,6 +64,13 @@
   - [x] Task 2.3: Implement calculateSurcharge() function (all payment methods)
   - [x] Task 2.4: Create country rule constants/data structure
   - [x] Task 2.5: Create unit tests for surcharge calculations
+
+- [x] Epic 3: Efficient data structure design for nested field storage
+  - [x] Task 3.1: Design data structure for payment metadata (deep nested)
+  - [x] Task 3.2: Design data structure for surcharge rules hierarchy
+  - [x] Task 3.3: Implement memory-efficient loading algorithm
+  - [x] Task 3.4: Implement memory-efficient storage algorithm
+  - [x] Task 3.5: Create TypeScript types for nested structures
 
 ---
 
