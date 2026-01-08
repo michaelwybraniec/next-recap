@@ -82,6 +82,41 @@
 
 ---
 
+## 📝 Documentation Maintenance
+
+**IMPORTANT**: The root-level `README.md` must be kept up-to-date as the project progresses.
+
+### When to Update README.md
+
+1. **After completing each Epic**: Update the "Completed Features" section
+2. **After major architectural decisions**: Update "Architecture & Design Decisions"
+3. **When adding new dependencies**: Update "Technology Stack" and "Available Scripts"
+4. **When project structure changes**: Update "Code Organization"
+5. **When adding new features**: Update relevant sections
+
+### What to Update
+
+- ✅ **Project Status**: Mark completed epics and tasks
+- ✅ **Completed Features**: Add new features as they're completed
+- ✅ **Architecture & Design Decisions**: Document new design patterns
+- ✅ **Code Organization**: Update if folder structure changes
+- ✅ **Available Scripts**: Add new npm scripts
+- ✅ **Key Technical Concepts**: Document new technical implementations
+
+### Update Checklist
+
+When completing an epic or major feature:
+- [ ] Update "Completed Features" section
+- [ ] Update "Project Status" section
+- [ ] Add any new technical concepts to "Key Technical Concepts"
+- [ ] Update "Code Organization" if structure changed
+- [ ] Add new scripts to "Available Scripts" if applicable
+- [ ] Document architectural decisions in "Architecture & Design Decisions"
+
+**Note**: This is an interview project - keeping README.md current demonstrates attention to documentation and helps explain the project clearly.
+
+---
+
 ## 📚 Reference Documents
 
 **Methodology:**
