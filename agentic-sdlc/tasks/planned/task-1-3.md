@@ -36,23 +36,23 @@ Ensure Stripe keys are stored in environment variables, never hardcoded. Verify 
 Incorrect Stripe configuration could block payment integration. Verify SDK versions are compatible.
 
 ## Acceptance Criteria
-- [ ] `stripe` package installed and listed in `package.json`
-- [ ] `@stripe/stripe-js` package installed and listed in `package.json`
-- [ ] `lib/stripe.ts` file exists with server-side Stripe instance
-- [ ] `lib/stripe-client.ts` file exists with client-side Stripe instance
-- [ ] Server-side Stripe instance can be imported without errors
-- [ ] Client-side Stripe instance can be imported without errors
-- [ ] TypeScript compilation succeeds with Stripe imports
-- [ ] Stripe API version is correctly specified
+- [x] `stripe` package installed and listed in `package.json`
+- [x] `@stripe/stripe-js` package installed and listed in `package.json`
+- [x] `lib/stripe.ts` file exists with server-side Stripe instance
+- [x] `lib/stripe-client.ts` file exists with client-side Stripe instance
+- [x] Server-side Stripe instance can be imported without errors
+- [x] Client-side Stripe instance can be imported without errors
+- [x] TypeScript compilation succeeds with Stripe imports
+- [x] Stripe API version is correctly specified
 
 ## Definition of Done
-- [ ] Stripe packages installed
-- [ ] Server-side Stripe configuration file created
-- [ ] Client-side Stripe configuration file created
-- [ ] Both configurations can be imported
-- [ ] TypeScript types are correct
-- [ ] Build succeeds with Stripe imports
-- [ ] All acceptance criteria met
+- [x] Stripe packages installed
+- [x] Server-side Stripe configuration file created
+- [x] Client-side Stripe configuration file created
+- [x] Both configurations can be imported
+- [x] TypeScript types are correct
+- [x] Build succeeds with Stripe imports
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: Packages in `package.json`, files exist, imports work, 0 TypeScript errors

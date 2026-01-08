@@ -36,23 +36,23 @@ Setup environment variables for Stripe keys and configuration.
 Exposing Stripe keys in version control would be a critical security breach. Verify `.gitignore` configuration.
 
 ## Acceptance Criteria
-- [ ] `.env.example` file exists with placeholder values
-- [ ] `.env.local` is listed in `.gitignore`
-- [ ] `STRIPE_SECRET_KEY` variable is documented in `.env.example`
-- [ ] `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` variable is documented in `.env.example`
-- [ ] Environment variables can be accessed in server code
-- [ ] `NEXT_PUBLIC_*` variables can be accessed in client code
-- [ ] Environment variables are documented in README
-- [ ] `.env.local` is not tracked by git
+- [x] `.env.example` file exists with placeholder values
+- [x] `.env.local` is listed in `.gitignore` (via `.env*.local` pattern)
+- [x] `STRIPE_SECRET_KEY` variable is documented in `.env.example`
+- [x] `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` variable is documented in `.env.example`
+- [x] Environment variables can be accessed in server code
+- [x] `NEXT_PUBLIC_*` variables can be accessed in client code
+- [x] Environment variables are documented in README
+- [x] `.env.local` is not tracked by git
 
 ## Definition of Done
-- [ ] `.env.example` file created with all required variables
-- [ ] `.env.local` added to `.gitignore`
-- [ ] Environment variables documented in README
-- [ ] Server-side variable access verified
-- [ ] Client-side variable access verified
-- [ ] Security review passed (no secrets in git)
-- [ ] All acceptance criteria met
+- [x] `.env.example` file created with all required variables
+- [x] `.env.local` added to `.gitignore` (via `.env*.local` pattern)
+- [x] Environment variables documented in README
+- [x] Server-side variable access verified
+- [x] Client-side variable access verified
+- [x] Security review passed (no secrets in git)
+- [x] All acceptance criteria met
 
 ## Measurable Outcomes
 - **Verification Criteria**: `.env.example` exists, `.env.local` in `.gitignore`, variables accessible, 0 secrets in git
