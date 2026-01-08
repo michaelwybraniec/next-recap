@@ -35,8 +35,44 @@ Create component to display transparent fee breakdown showing base amount, surch
 - Verify formatting is correct (€ symbol, 2 decimal places)
 - Check accessibility (screen readers, etc.)
 
+## Security Review
+No security concerns. Display component only. Ensure financial amounts are formatted correctly.
+
+## Risk Assessment
+Incorrect fee display could mislead users or violate transparency requirements.
+
+## Acceptance Criteria
+- [ ] `components/checkout/FeeBreakdown.tsx` component exists
+- [ ] Base amount displayed: €X.XX format
+- [ ] Surcharge fee displayed with label (e.g., "Credit Card Fee (2.5%)")
+- [ ] Legal note displayed when surcharge is banned (EU PSD2)
+- [ ] Total amount displayed: €X.XX format
+- [ ] Clear visual hierarchy implemented
+- [ ] Surcharge shown/hidden based on whether it's applied
+- [ ] Legal notes displayed prominently when applicable
+- [ ] TypeScript types used for props
+- [ ] Component is accessible (ARIA labels, etc.)
+
+## Definition of Done
+- [ ] Fee breakdown component created
+- [ ] All fee information displayed correctly
+- [ ] Visual hierarchy clear
+- [ ] Legal notes displayed appropriately
+- [ ] Accessibility implemented
+- [ ] TypeScript types correct
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Verification Criteria**: All fees displayed correctly, legal notes shown, formatting correct, accessible, 0 display errors
+- **Completion Indicators**: Fee breakdown component created with all required information
+- **Observable Outcomes**: Transparent fee breakdown visible, legal compliance information displayed
+- **Quality Attributes**: Clear visual hierarchy, accessible design, accurate fee display
+
 ## Notes
 Key component for transparency requirement
+
+## Strengths
+Ensures transparent fee display, meeting legal compliance and user trust requirements
 
 ## Completed
 [ ] Pending / [x] Completed

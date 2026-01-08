@@ -40,8 +40,42 @@ Design efficient hierarchical data structure for surcharge rules (country → pa
 - Check memory usage is reasonable
 - Document complexity analysis
 
+## Security Review
+No security concerns. Data structure is for configuration only.
+
+## Risk Assessment
+Inefficient hierarchy could impact lookup performance. Ensure O(1) or O(log n) complexity.
+
+## Acceptance Criteria
+- [ ] `lib/surcharge/rules-hierarchy.ts` file exists
+- [ ] Hierarchical structure designed (Map-based or tree-based)
+- [ ] Structure supports country → payment method → fee config lookup
+- [ ] Lookup complexity is O(1) or O(log n)
+- [ ] Structure supports efficient iteration over rules
+- [ ] Time/space complexity documented
+- [ ] TypeScript types are correct
+- [ ] Structure can be used in calculator
+
+## Definition of Done
+- [ ] Rules hierarchy file created
+- [ ] Hierarchical structure implemented
+- [ ] Efficient lookup performance achieved
+- [ ] Complexity analysis documented
+- [ ] TypeScript types correct
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Quantitative Metrics**: Lookup time O(1) or O(log n), memory usage optimized
+- **Verification Criteria**: Efficient lookups, hierarchy structured correctly, complexity documented
+- **Completion Indicators**: Hierarchy file created with efficient data structure
+- **Observable Outcomes**: Fast lookups for country/method combinations
+- **Quality Attributes**: Optimal time complexity, efficient memory usage, well-documented design
+
 ## Notes
 Demonstrates advanced data structure knowledge
+
+## Strengths
+Shows expertise in designing efficient hierarchical data structures for rule-based systems
 
 ## Completed
 [ ] Pending / [x] Completed

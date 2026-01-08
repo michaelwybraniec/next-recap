@@ -40,8 +40,50 @@ Add loading states and error handling to checkout UI for better UX.
 - Check accessibility of error messages
 - Verify loading/error states don't break layout
 
+## Security Review
+No security concerns. Error messages must not expose sensitive information.
+
+## Risk Assessment
+Poor error handling could lead to bad user experience or confusion.
+
+## Acceptance Criteria
+- [ ] `components/checkout/LoadingState.tsx` component exists
+- [ ] `components/checkout/ErrorState.tsx` component exists
+- [ ] Loading state displayed when calculating surcharge (if async)
+- [ ] Loading state displayed when creating payment intent
+- [ ] Loading state displayed when confirming payment
+- [ ] Error state for invalid amount input
+- [ ] Error state for payment creation errors
+- [ ] Error state for payment confirmation errors
+- [ ] Error state for network errors
+- [ ] User-friendly error messages displayed
+- [ ] Retry functionality implemented where appropriate
+- [ ] TypeScript types used for error states
+- [ ] Error messages are accessible
+- [ ] Loading/error states don't break layout
+
+## Definition of Done
+- [ ] Loading state component created
+- [ ] Error state component created
+- [ ] Loading states implemented for all async operations
+- [ ] Error states implemented for all error types
+- [ ] User-friendly messages displayed
+- [ ] Retry functionality added
+- [ ] Accessibility implemented
+- [ ] Layout preserved during loading/error states
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Verification Criteria**: Loading states work, error states work, messages user-friendly, accessible, layout preserved, 0 UX issues
+- **Completion Indicators**: Loading and error components created and integrated
+- **Observable Outcomes**: Smooth loading states, clear error messages, good UX
+- **Quality Attributes**: Production-ready error handling, accessible messages, polished UX
+
 ## Notes
 Polishes the UI for production-ready experience
+
+## Strengths
+Ensures production-ready UX with proper loading and error states
 
 ## Completed
 [ ] Pending / [x] Completed

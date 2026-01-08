@@ -36,8 +36,42 @@ Create efficient data structure for storing country rules and payment method con
 - Verify TypeScript types are correct
 - Test that configuration can be imported and used
 
+## Security Review
+No security concerns. Configuration data is static and type-safe.
+
+## Risk Assessment
+Inefficient data structure could impact performance. Ensure O(1) lookup complexity.
+
+## Acceptance Criteria
+- [ ] `lib/surcharge/config.ts` file exists
+- [ ] `EU_COUNTRIES` constant is defined (or moved from task 2.2)
+- [ ] `PAYMENT_METHOD_CONFIG` constant is defined
+- [ ] All 5 payment methods have configuration entries
+- [ ] Configuration includes: type, rate/amount, label for each method
+- [ ] Data structure supports O(1) lookups (Map or object)
+- [ ] Configuration is type-safe
+- [ ] Configuration can be imported and used in calculator
+
+## Definition of Done
+- [ ] Configuration file created
+- [ ] All payment methods configured
+- [ ] Efficient data structure used
+- [ ] TypeScript types are correct
+- [ ] Configuration is exportable
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Verification Criteria**: All methods configured, efficient lookups, type-safe, 0 TypeScript errors
+- **Quantitative Metrics**: O(1) lookup performance, 5 payment methods configured
+- **Completion Indicators**: Configuration file created with all payment method configs
+- **Observable Outcomes**: Configuration can be imported and used efficiently
+- **Quality Attributes**: Efficient data structure, type safety, maintainable configuration
+
 ## Notes
 Prepares for efficient data structure work in Epic 3
+
+## Strengths
+Provides centralized, efficient configuration for payment method surcharges
 
 ## Completed
 [ ] Pending / [x] Completed

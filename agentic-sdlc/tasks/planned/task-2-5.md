@@ -36,8 +36,48 @@ Create comprehensive unit tests for surcharge calculation functions.
 - Check test coverage report
 - Ensure edge cases are tested
 
+## Security Review
+Tests help ensure financial calculations are secure and accurate. No security concerns with test code.
+
+## Risk Assessment
+Insufficient test coverage could allow bugs in production. Aim for high coverage of critical calculation logic.
+
+## Acceptance Criteria
+- [ ] Testing framework installed (Jest or Vitest)
+- [ ] `__tests__/surcharge/` directory exists
+- [ ] Test file for `getCountryRule()` exists
+- [ ] Test file for `calculateSurcharge()` exists
+- [ ] EU country tests: return `allowSurcharge: false`
+- [ ] Non-EU country tests: return `allowSurcharge: true`
+- [ ] Invalid country code tests: handle gracefully
+- [ ] All payment method calculations tested
+- [ ] EU restriction tests pass
+- [ ] Edge cases tested (€0, large amounts, exact thresholds)
+- [ ] Rounding tests pass
+- [ ] All tests pass
+- [ ] Test coverage ≥ 80% for surcharge logic
+
+## Definition of Done
+- [ ] Testing framework configured
+- [ ] Test files created
+- [ ] All functions have test coverage
+- [ ] Edge cases tested
+- [ ] All tests passing
+- [ ] Test coverage meets target (≥80%)
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Quantitative Metrics**: Test coverage ≥ 80%, 0 failing tests, all edge cases covered
+- **Verification Criteria**: All tests pass, coverage report shows ≥80%, edge cases tested
+- **Completion Indicators**: Test suite created, comprehensive test coverage
+- **Observable Outcomes**: Tests run successfully, coverage report generated
+- **Quality Attributes**: High test coverage, reliable calculation logic verified
+
 ## Notes
 Ensures calculation accuracy and reliability
+
+## Strengths
+Provides confidence in surcharge calculation accuracy and legal compliance
 
 ## Completed
 [ ] Pending / [x] Completed

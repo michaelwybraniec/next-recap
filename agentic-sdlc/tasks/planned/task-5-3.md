@@ -32,8 +32,43 @@ Create country selector dropdown component for selecting customer country.
 - Check accessibility
 - Verify state updates correctly
 
+## Security Review
+No security concerns. Country selection is user input only.
+
+## Risk Assessment
+Incorrect country codes could lead to wrong surcharge calculations.
+
+## Acceptance Criteria
+- [ ] `components/checkout/CountrySelector.tsx` component exists
+- [ ] Dropdown/select with country options implemented
+- [ ] Major countries included: EU countries (FR, DE, ES, IT, etc.), US, AU, CA, etc.
+- [ ] Country codes use ISO 3166-1 alpha-2 format
+- [ ] Country flags or names displayed for better UX
+- [ ] Selection updates parent state correctly
+- [ ] TypeScript types used for country codes
+- [ ] Accessible (keyboard navigation, ARIA labels)
+- [ ] Component handles selection events correctly
+
+## Definition of Done
+- [ ] Country selector component created
+- [ ] Country options implemented
+- [ ] Proper country codes used
+- [ ] State updates correctly
+- [ ] Accessibility implemented
+- [ ] TypeScript types correct
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Verification Criteria**: Countries selectable, codes correct, state updates, accessible, 0 selection errors
+- **Completion Indicators**: Country selector component functional with proper country codes
+- **Observable Outcomes**: Users can select countries, selection updates surcharge calculation
+- **Quality Attributes**: Accessible dropdown, proper country code handling, good UX
+
 ## Notes
 Required for country-based surcharge calculation
+
+## Strengths
+Enables country-based surcharge calculation with proper country code handling
 
 ## Completed
 [ ] Pending / [x] Completed

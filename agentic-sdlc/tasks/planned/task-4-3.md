@@ -36,8 +36,43 @@ Implement API endpoint to confirm Stripe payment and handle webhooks.
 - Test webhook handling (if implemented)
 - Test error cases (failed payment, etc.)
 
+## Security Review
+Payment confirmation must be secure. Verify payment intent ownership before confirming. Handle webhook signature verification.
+
+## Risk Assessment
+Incorrect payment confirmation could lead to financial issues or security vulnerabilities.
+
+## Acceptance Criteria
+- [ ] `app/api/payments/confirm/route.ts` handler exists
+- [ ] Payment intent ID accepted from request
+- [ ] Payment confirmed with Stripe API
+- [ ] Payment metadata stored using efficient data structures (from Epic 3)
+- [ ] Payment status handled (succeeded, requires_action, etc.)
+- [ ] Payment status returned to frontend
+- [ ] Webhook handler created (if implemented)
+- [ ] `payment_intent.succeeded` event handled (if webhooks implemented)
+- [ ] Error cases handled (failed payments, etc.)
+
+## Definition of Done
+- [ ] Payment confirmation endpoint implemented
+- [ ] Stripe payment confirmation working
+- [ ] Metadata stored efficiently
+- [ ] Payment status handling implemented
+- [ ] Webhook handler created (if applicable)
+- [ ] Error cases handled
+- [ ] All acceptance criteria met
+
+## Measurable Outcomes
+- **Verification Criteria**: Payments confirmed, status correct, metadata stored, webhooks work (if implemented), 0 security issues
+- **Completion Indicators**: Confirmation endpoint functional, payment flow complete
+- **Observable Outcomes**: Payments can be confirmed, status returned correctly
+- **Quality Attributes**: Secure payment confirmation, efficient data storage, proper status handling
+
 ## Notes
 Completes payment flow
+
+## Strengths
+Completes end-to-end payment processing with secure confirmation and metadata storage
 
 ## Completed
 [ ] Pending / [x] Completed

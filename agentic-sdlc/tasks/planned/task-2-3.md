@@ -39,8 +39,50 @@ Implement main surcharge calculation function supporting all payment methods fro
 - Test transfer: any amount (should be 0)
 - Verify rounding to 2 decimal places
 
+## Security Review
+Financial calculations must be accurate. Incorrect surcharge calculation could lead to financial discrepancies.
+
+## Risk Assessment
+Calculation errors could result in incorrect charges to customers or revenue loss. Edge cases must be thoroughly tested.
+
+## Acceptance Criteria
+- [ ] `lib/surcharge/calculator.ts` file exists
+- [ ] `calculateSurcharge()` function is implemented with correct signature
+- [ ] Credit card surcharge: 2.5% (banned in EU)
+- [ ] Debit card surcharge: 1% (banned in EU)
+- [ ] PayPal surcharge: €0.35 flat fee
+- [ ] Cash surcharge: €5 for amounts > €1000
+- [ ] Transfer surcharge: €0 (no surcharge)
+- [ ] EU restrictions are enforced via `getCountryRule()`
+- [ ] Percentage fees calculated correctly
+- [ ] Flat fees applied correctly
+- [ ] Conditional fees (cash threshold) work correctly
+- [ ] Amounts rounded to 2 decimal places
+- [ ] All payment methods return proper labels
+- [ ] Legal notes included in results
+
+## Definition of Done
+- [ ] Calculator function implemented
+- [ ] All 5 payment methods supported
+- [ ] EU restrictions enforced
+- [ ] Percentage, flat, and conditional fees work
+- [ ] Rounding to 2 decimal places implemented
+- [ ] Edge cases handled
+- [ ] All acceptance criteria met
+- [ ] Function matches reference implementation
+
+## Measurable Outcomes
+- **Verification Criteria**: All payment methods calculate correctly, EU restrictions enforced, rounding works, 0 calculation errors
+- **Quantitative Metrics**: 100% accuracy for all payment methods, correct rounding to 2 decimals
+- **Completion Indicators**: Function implemented, all payment methods supported, EU compliance verified
+- **Observable Outcomes**: Correct surcharge amounts returned for all scenarios
+- **Quality Attributes**: Accurate financial calculations, legal compliance, proper error handling
+
 ## Notes
 Reference: `../docs/surcharge-eur.md` lines 89-138
+
+## Strengths
+Core business logic for surcharge calculation. Ensures accurate and legally compliant fee calculation.
 
 ## Completed
 [ ] Pending / [x] Completed
