@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import FeeBreakdown from '@/components/FeeBreakdown';
 import CountrySelector from '@/components/CountrySelector';
-import type { CountryCode } from '@/types/surcharge';
+import PaymentMethodSelector from '@/components/PaymentMethodSelector';
+import type { CountryCode, PaymentMethod } from '@/types/surcharge';
 
 /**
  * Checkout page component
@@ -14,7 +15,7 @@ import type { CountryCode } from '@/types/surcharge';
 export default function CheckoutPage() {
   const [amount, setAmount] = useState<string>('');
   const [country, setCountry] = useState<CountryCode | ''>('');
-  const [paymentMethod, setPaymentMethod] = useState<string>('');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>('');
 
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(e.target.value);
@@ -24,8 +25,8 @@ export default function CheckoutPage() {
     setCountry(countryCode);
   };
 
-  const handlePaymentMethodChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setPaymentMethod(e.target.value);
+  const handlePaymentMethodChange = (method: PaymentMethod) => {
+    setPaymentMethod(method);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -79,29 +80,14 @@ export default function CheckoutPage() {
             />
           </div>
 
-          {/* Payment Method Selector (Placeholder for Task 5.4) */}
+          {/* Payment Method Selector */}
           <div className="mb-6">
-            <label
-              htmlFor="paymentMethod"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Payment Method
-            </label>
-            <select
-              id="paymentMethod"
-              name="paymentMethod"
+            <PaymentMethodSelector
               value={paymentMethod}
               onChange={handlePaymentMethodChange}
+              label="Payment Method"
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg bg-white"
-            >
-              <option value="">Select a payment method</option>
-              <option value="credit_card">Credit Card</option>
-              <option value="debit_card">Debit Card</option>
-              <option value="paypal">PayPal</option>
-              <option value="cash">Cash</option>
-              <option value="transfer">Bank Transfer</option>
-            </select>
+            />
           </div>
 
           {/* Fee Breakdown Section */}
