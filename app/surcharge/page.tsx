@@ -25,6 +25,11 @@ export default function SurchargeDetailsPage() {
           <li>Customer country (EU vs Non-EU)</li>
           <li>Payment amount (for conditional fees like Cash)</li>
         </ol>
+        <p style={{ fontSize: '0.9rem', marginTop: '1rem' }}>
+          <strong>Reference:</strong> Implementation in{' '}
+          <code>lib/surcharge/calculator.ts</code>. See{' '}
+          <code>docs/surcharge-eur.md</code> for detailed requirements.
+        </p>
       </div>
 
       <div style={{ marginBottom: '3rem' }}>
@@ -39,6 +44,11 @@ export default function SurchargeDetailsPage() {
         </ul>
         <p style={{ marginBottom: '1rem' }}>
           <strong>Important:</strong> This ban applies only to credit and debit cards. Other payment methods (PayPal, Cash, Transfer) may still have surcharges in EU countries.
+        </p>
+        <p style={{ fontSize: '0.9rem', marginTop: '1rem' }}>
+          <strong>Reference:</strong> Country rules implemented in{' '}
+          <code>lib/surcharge/country-rules.ts</code>. See also{' '}
+          <code>docs/surcharge-eur.md</code> for detailed requirements.
         </p>
       </div>
 
@@ -176,6 +186,7 @@ export default function SurchargeDetailsPage() {
             <li><code>lib/surcharge/country-rules.ts</code> - EU country restrictions</li>
             <li><code>lib/surcharge/config.ts</code> - Payment method configurations</li>
             <li><code>types/surcharge.ts</code> - TypeScript type definitions</li>
+            <li><code>docs/surcharge-eur.md</code> - Detailed requirements and specifications</li>
           </ul>
         </div>
       </div>
