@@ -31,7 +31,7 @@ export default function CheckoutPage() {
   };
 
   // Calculate surcharge in real-time using custom hook
-  const { surcharge, isValid } = useSurchargeCalculation({
+  const { surcharge } = useSurchargeCalculation({
     amount,
     paymentMethod,
     countryCode: country,
