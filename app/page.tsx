@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import SurchargeArchitecture from '@/components/SurchargeArchitecture';
 
 export default function Home() {
   return (
@@ -40,18 +39,27 @@ export default function Home() {
         </div>
       </div>
 
-      <Link href="/checkout" style={{ 
-        display: 'inline-block',
-        padding: '1rem 2rem',
-        textDecoration: 'none',
-        fontSize: '1.1rem',
-        marginBottom: '2rem',
-        border: '1px solid'
-      }}>
-        Start Checkout →
-      </Link>
-
-      <SurchargeArchitecture />
+      <div style={{ marginBottom: '2rem' }}>
+        <Link href="/checkout" style={{ 
+          display: 'inline-block',
+          padding: '1rem 2rem',
+          textDecoration: 'none',
+          fontSize: '1.1rem',
+          marginRight: '1rem',
+          border: '1px solid'
+        }}>
+          Start Checkout →
+        </Link>
+        <Link href="/surcharge" style={{ 
+          display: 'inline-block',
+          padding: '1rem 2rem',
+          textDecoration: 'none',
+          fontSize: '1.1rem',
+          border: '1px solid'
+        }}>
+          View Architecture →
+        </Link>
+      </div>
 
       <div style={{ 
         display: 'grid', 
