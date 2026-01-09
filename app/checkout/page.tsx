@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import FeeBreakdown from '@/components/FeeBreakdown';
+import CountrySelector from '@/components/CountrySelector';
+import type { CountryCode } from '@/types/surcharge';
 
 /**
  * Checkout page component
@@ -11,15 +13,15 @@ import FeeBreakdown from '@/components/FeeBreakdown';
  */
 export default function CheckoutPage() {
   const [amount, setAmount] = useState<string>('');
-  const [country, setCountry] = useState<string>('');
+  const [country, setCountry] = useState<CountryCode | ''>('');
   const [paymentMethod, setPaymentMethod] = useState<string>('');
 
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(e.target.value);
   };
 
-  const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setCountry(e.target.value);
+  const handleCountryChange = (countryCode: CountryCode) => {
+    setCountry(countryCode);
   };
 
   const handlePaymentMethodChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -67,29 +69,14 @@ export default function CheckoutPage() {
             />
           </div>
 
-          {/* Country Selector (Placeholder for Task 5.3) */}
+          {/* Country Selector */}
           <div className="mb-6">
-            <label
-              htmlFor="country"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Country
-            </label>
-            <select
-              id="country"
-              name="country"
+            <CountrySelector
               value={country}
               onChange={handleCountryChange}
+              label="Country"
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg bg-white"
-            >
-              <option value="">Select a country</option>
-              <option value="FR">France</option>
-              <option value="DE">Germany</option>
-              <option value="ES">Spain</option>
-              <option value="IT">Italy</option>
-              <option value="US">United States</option>
-            </select>
+            />
           </div>
 
           {/* Payment Method Selector (Placeholder for Task 5.4) */}
