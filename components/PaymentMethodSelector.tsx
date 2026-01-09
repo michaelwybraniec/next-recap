@@ -73,12 +73,9 @@ export default function PaymentMethodSelector({
 
   return (
     <div>
-      <label
-        htmlFor="paymentMethod"
-        className="block text-sm font-medium text-gray-700 mb-2"
-      >
+      <label htmlFor="paymentMethod">
         {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
+        {required && <span style={{ color: '#c00', marginLeft: '0.25rem' }}>*</span>}
       </label>
       <select
         id="paymentMethod"
@@ -88,11 +85,9 @@ export default function PaymentMethodSelector({
         required={required}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? 'payment-method-error' : undefined}
-        className={`w-full px-4 py-3 border rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg bg-white ${
-          error
-            ? 'border-red-300 focus:border-red-500 focus:ring-red-500'
-            : 'border-gray-300'
-        }`}
+        style={{
+          borderColor: error ? '#fcc' : '#ddd'
+        }}
       >
         <option value="">Select a payment method</option>
         {PAYMENT_METHODS.map((method) => (
@@ -105,7 +100,7 @@ export default function PaymentMethodSelector({
       {error && (
         <p
           id="payment-method-error"
-          className="mt-2 text-sm text-red-600"
+          style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: '#c00' }}
           role="alert"
         >
           {error}

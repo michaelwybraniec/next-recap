@@ -30,47 +30,57 @@ export default function FeeBreakdown({
   const hasSurcharge = surchargeAmount > 0;
 
   return (
-    <div className="border-t border-gray-200 pt-6">
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">
-        Fee Breakdown
-      </h2>
+    <div style={{ 
+      borderTop: '1px solid #ddd', 
+      paddingTop: '1.5rem',
+      marginTop: '1.5rem'
+    }}>
+      <h2 style={{ marginBottom: '1rem' }}>Fee Breakdown</h2>
       
-      <div className="space-y-3">
-        {/* Base Amount */}
-        <div className="flex justify-between items-center text-sm">
-          <span className="text-gray-600">Base Amount</span>
-          <span className="text-gray-900 font-medium">
+      <div>
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          marginBottom: '0.75rem',
+          fontSize: '0.9rem'
+        }}>
+          <span>Base Amount</span>
+          <span style={{ fontWeight: '500' }}>
             {formatCurrency(baseAmount, currency)}
           </span>
         </div>
 
-        {/* Surcharge */}
         {surcharge && (
-          <div className="flex justify-between items-center text-sm">
-            <div className="flex flex-col">
-              <span className="text-gray-600">{surcharge.label}</span>
+          <div style={{ 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            marginBottom: '0.75rem',
+            fontSize: '0.9rem'
+          }}>
+            <div>
+              <div>{surcharge.label}</div>
               {surcharge.legalNote && (
-                <span className="text-xs text-gray-500 mt-1">
+                <div style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.25rem' }}>
                   {surcharge.legalNote}
-                </span>
+                </div>
               )}
             </div>
-            <span
-              className={`font-medium ${
-                hasSurcharge ? 'text-gray-900' : 'text-gray-500'
-              }`}
-            >
+            <span style={{ fontWeight: hasSurcharge ? '500' : '400' }}>
               {formatCurrency(surchargeAmount, currency)}
             </span>
           </div>
         )}
 
-        {/* Total */}
-        <div className="flex justify-between items-center pt-3 border-t border-gray-200">
-          <span className="text-lg font-semibold text-gray-900">Total</span>
-          <span className="text-lg font-semibold text-gray-900">
-            {formatCurrency(totalAmount, currency)}
-          </span>
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          paddingTop: '0.75rem',
+          borderTop: '1px solid #ddd',
+          fontWeight: '600',
+          fontSize: '1.1rem'
+        }}>
+          <span>Total</span>
+          <span>{formatCurrency(totalAmount, currency)}</span>
         </div>
       </div>
     </div>
