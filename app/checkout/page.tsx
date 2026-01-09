@@ -4,6 +4,7 @@ import { useState } from 'react';
 import FeeBreakdown from '@/components/FeeBreakdown';
 import CountrySelector from '@/components/CountrySelector';
 import PaymentMethodSelector from '@/components/PaymentMethodSelector';
+import { useSurchargeCalculation } from '@/hooks/useSurchargeCalculation';
 import type { CountryCode, PaymentMethod } from '@/types/surcharge';
 
 /**
@@ -29,10 +30,17 @@ export default function CheckoutPage() {
     setPaymentMethod(method);
   };
 
+  // Calculate surcharge in real-time using custom hook
+  const { surcharge, isValid } = useSurchargeCalculation({
+    amount,
+    paymentMethod,
+    countryCode: country,
+  });
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Payment processing will be implemented in later tasks
-    console.log('Payment submitted:', { amount, country, paymentMethod });
+    console.log('Payment submitted:', { amount, country, paymentMethod, surcharge });
   };
 
   return (
@@ -94,7 +102,7 @@ export default function CheckoutPage() {
           <div className="mb-6">
             <FeeBreakdown
               baseAmount={parseFloat(amount) || 0}
-              surcharge={null}
+              surcharge={surcharge}
               currency="EUR"
             />
           </div>
