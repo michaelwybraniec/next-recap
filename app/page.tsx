@@ -9,9 +9,7 @@ export default function Home() {
       </p>
 
       <div style={{ 
-        background: 'white', 
         padding: '2rem', 
-        borderRadius: '8px', 
         marginBottom: '2rem',
         maxWidth: '600px',
         margin: '0 auto 2rem'
@@ -43,13 +41,11 @@ export default function Home() {
 
       <Link href="/checkout" style={{ 
         display: 'inline-block',
-        background: '#0070f3',
-        color: 'white',
         padding: '1rem 2rem',
-        borderRadius: '4px',
         textDecoration: 'none',
         fontSize: '1.1rem',
-        marginBottom: '2rem'
+        marginBottom: '2rem',
+        border: '1px solid'
       }}>
         Start Checkout →
       </Link>
@@ -61,19 +57,19 @@ export default function Home() {
         maxWidth: '800px',
         margin: '2rem auto 0'
       }}>
-        <div style={{ background: 'white', padding: '1.5rem', borderRadius: '8px' }}>
+        <div style={{ padding: '1.5rem' }}>
           <h3>Real-Time Calculation</h3>
           <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Surcharge fees update instantly as you change inputs
           </p>
         </div>
-        <div style={{ background: 'white', padding: '1.5rem', borderRadius: '8px' }}>
+        <div style={{ padding: '1.5rem' }}>
           <h3>EU PSD2 Compliant</h3>
           <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Transparent fee display with legal compliance information
           </p>
         </div>
-        <div style={{ background: 'white', padding: '1.5rem', borderRadius: '8px' }}>
+        <div style={{ padding: '1.5rem' }}>
           <h3>Multiple Methods</h3>
           <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Support for 5 payment methods with different fee structures

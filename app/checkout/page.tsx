@@ -112,10 +112,7 @@ export default function CheckoutPage() {
           <div style={{ 
             marginBottom: '1.5rem', 
             padding: '1rem', 
-            background: '#fee',
-            border: '1px solid #fcc',
-            borderRadius: '4px',
-            color: '#c00'
+            border: '1px solid'
           }}>
             {error}
           </div>

@@ -66,7 +66,7 @@ export default function CountrySelector({
     <div>
       <label htmlFor="country">
         {label}
-        {required && <span style={{ color: '#c00', marginLeft: '0.25rem' }}>*</span>}
+        {required && <span style={{ marginLeft: '0.25rem' }}>*</span>}
       </label>
       <select
         id="country"
@@ -76,9 +76,6 @@ export default function CountrySelector({
         required={required}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? 'country-error' : undefined}
-        style={{
-          borderColor: error ? '#fcc' : '#ddd'
-        }}
       >
         <option value="">Select a country</option>
         {COUNTRIES.map((country) => (
@@ -90,7 +87,7 @@ export default function CountrySelector({
       {error && (
         <p
           id="country-error"
-          style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: '#c00' }}
+          style={{ marginTop: '0.5rem', fontSize: '0.875rem' }}
           role="alert"
         >
           {error}

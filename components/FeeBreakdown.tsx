@@ -31,7 +31,7 @@ export default function FeeBreakdown({
 
   return (
     <div style={{ 
-      borderTop: '1px solid #ddd', 
+      borderTop: '1px solid', 
       paddingTop: '1.5rem',
       marginTop: '1.5rem'
     }}>
@@ -60,7 +60,7 @@ export default function FeeBreakdown({
             <div>
               <div>{surcharge.label}</div>
               {surcharge.legalNote && (
-                <div style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.75rem', marginTop: '0.25rem' }}>
                   {surcharge.legalNote}
                 </div>
               )}
@@ -75,7 +75,7 @@ export default function FeeBreakdown({
           display: 'flex', 
           justifyContent: 'space-between', 
           paddingTop: '0.75rem',
-          borderTop: '1px solid #ddd',
+          borderTop: '1px solid',
           fontWeight: '600',
           fontSize: '1.1rem'
         }}>
