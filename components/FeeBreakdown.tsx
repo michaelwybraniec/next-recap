@@ -51,24 +51,63 @@ export default function FeeBreakdown({
         </div>
 
         {surcharge && (
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between', 
-            marginBottom: '0.75rem',
-            fontSize: '0.9rem'
-          }}>
-            <div>
-              <div>{surcharge.label}</div>
-              {surcharge.legalNote && (
-                <div style={{ fontSize: '0.75rem', marginTop: '0.25rem' }}>
-                  {surcharge.legalNote}
-                </div>
-              )}
+          <>
+            <div style={{ 
+              display: 'flex', 
+              justifyContent: 'space-between', 
+              marginBottom: '0.75rem',
+              fontSize: '0.9rem'
+            }}>
+              <div>
+                <div>{surcharge.label}</div>
+                {surcharge.legalNote && (
+                  <div style={{ fontSize: '0.75rem', marginTop: '0.25rem' }}>
+                    {surcharge.legalNote}
+                  </div>
+                )}
+              </div>
+              <span style={{ fontWeight: hasSurcharge ? '500' : '400' }}>
+                {formatCurrency(surchargeAmount, currency)}
+              </span>
             </div>
-            <span style={{ fontWeight: hasSurcharge ? '500' : '400' }}>
-              {formatCurrency(surchargeAmount, currency)}
-            </span>
-          </div>
+            
+            {/* Additional Details */}
+            {surcharge.applied && surchargeAmount > 0 && (
+              <div style={{ 
+                fontSize: '0.75rem', 
+                marginTop: '0.5rem',
+                padding: '0.75rem',
+                border: '1px solid'
+              }}>
+                <div style={{ marginBottom: '0.25rem' }}>
+                  <strong>Surcharge Applied:</strong> Yes
+                </div>
+                {baseAmount > 0 && (
+                  <div>
+                    <strong>Calculation:</strong> {getCalculationDetails(baseAmount, surchargeAmount)}
+                  </div>
+                )}
+              </div>
+            )}
+            
+            {!surcharge.applied && (
+              <div style={{ 
+                fontSize: '0.75rem', 
+                marginTop: '0.5rem',
+                padding: '0.75rem',
+                border: '1px solid'
+              }}>
+                <div>
+                  <strong>Surcharge Applied:</strong> No
+                </div>
+                {surcharge.legalNote && (
+                  <div style={{ marginTop: '0.25rem' }}>
+                    {surcharge.legalNote}
+                  </div>
+                )}
+              </div>
+            )}
+          </>
         )}
 
         <div style={{ 
@@ -85,6 +124,24 @@ export default function FeeBreakdown({
       </div>
     </div>
   );
+}
+
+/**
+ * Gets calculation details for display
+ */
+function getCalculationDetails(baseAmount: number, surchargeAmount: number): string {
+  if (surchargeAmount === 0) {
+    return 'No surcharge';
+  }
+  
+  // Check if it's a percentage
+  const percentage = (surchargeAmount / baseAmount) * 100;
+  if (percentage > 0 && percentage < 10) {
+    return `€${baseAmount.toFixed(2)} × ${(percentage / 100).toFixed(4)} = €${surchargeAmount.toFixed(2)}`;
+  }
+  
+  // Otherwise it's a flat fee
+  return `Flat fee: €${surchargeAmount.toFixed(2)}`;
 }
 
 /**
