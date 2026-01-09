@@ -35,14 +35,14 @@
 - [x] [Task 4.4: Add error handling for Stripe API](tasks/planned/task-4-4.md)
 - [x] [Task 4.5: Integrate surcharge calculation with Stripe](tasks/planned/task-4-5.md)
 
-### [ ] [Epic 5: Clean UI for checkout with transparent fee breakdown](tasks/planned/epic-5.md)
+### [x] [Epic 5: Clean UI for checkout with transparent fee breakdown](tasks/planned/epic-5.md)
 **Tasks:**
-- [ ] [Task 5.1: Create checkout page component](tasks/planned/task-5-1.md)
-- [ ] [Task 5.2: Build fee breakdown display component](tasks/planned/task-5-2.md)
-- [ ] [Task 5.3: Add country selector component](tasks/planned/task-5-3.md)
-- [ ] [Task 5.4: Add payment method selector](tasks/planned/task-5-4.md)
-- [ ] [Task 5.5: Implement real-time surcharge calculation display](tasks/planned/task-5-5.md)
-- [ ] [Task 5.6: Add loading and error states](tasks/planned/task-5-6.md)
+- [x] [Task 5.1: Create checkout page component](tasks/planned/task-5-1.md)
+- [x] [Task 5.2: Build fee breakdown display component](tasks/planned/task-5-2.md)
+- [x] [Task 5.3: Add country selector component](tasks/planned/task-5-3.md)
+- [x] [Task 5.4: Add payment method selector](tasks/planned/task-5-4.md)
+- [x] [Task 5.5: Implement real-time surcharge calculation display](tasks/planned/task-5-5.md)
+- [x] [Task 5.6: Add loading and error states](tasks/planned/task-5-6.md)
 
 ## Unplanned Tasks
 
@@ -78,6 +78,14 @@
   - [x] Task 4.3: Implement payment confirmation handler
   - [x] Task 4.4: Add error handling for Stripe API
   - [x] Task 4.5: Integrate surcharge calculation with Stripe
+
+- [x] Epic 5: Clean UI for checkout with transparent fee breakdown
+  - [x] Task 5.1: Create checkout page component
+  - [x] Task 5.2: Build fee breakdown display component
+  - [x] Task 5.3: Add country selector component
+  - [x] Task 5.4: Add payment method selector
+  - [x] Task 5.5: Implement real-time surcharge calculation display
+  - [x] Task 5.6: Add loading and error states
 
 ---
 
