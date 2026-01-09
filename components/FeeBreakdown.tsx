@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import type { SurchargeResult } from '@/types/surcharge';
 
 /**
@@ -84,11 +83,6 @@ export default function FeeBreakdown({
           <span>{formatCurrency(totalAmount, currency)}</span>
         </div>
         
-        <div style={{ marginTop: '1rem', fontSize: '0.75rem' }}>
-          <Link href="/surcharge" style={{ textDecoration: 'underline' }}>
-            Learn more about surcharge calculation logic →
-          </Link>
-        </div>
       </div>
     </div>
   );
