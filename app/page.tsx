@@ -55,9 +55,19 @@ export default function Home() {
           padding: '1rem 2rem',
           textDecoration: 'none',
           fontSize: '1.1rem',
+          marginRight: '1rem',
           border: '1px solid'
         }}>
-          View Architecture →
+          Surcharge Architecture →
+        </Link>
+        <Link href="/stripe" style={{ 
+          display: 'inline-block',
+          padding: '1rem 2rem',
+          textDecoration: 'none',
+          fontSize: '1.1rem',
+          border: '1px solid'
+        }}>
+          Stripe Architecture →
         </Link>
       </div>
 
