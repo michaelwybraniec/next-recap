@@ -35,9 +35,11 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.1.1",
+    "mermaid": "^11.12.2",
     "next": "^16.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "react-mermaid2": "^0.1.4",
     "stripe": "^20.1.2",
     "typescript": "^5.9.3"
   },

@@ -1,6 +1,39 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 
 export default function StripeArchitecturePage() {
+  const mermaidRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && mermaidRef.current) {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+      script.onload = () => {
+        if ((window as any).mermaid) {
+          (window as any).mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            flowchart: {
+              useMaxWidth: true,
+              htmlLabels: true,
+              curve: 'basis'
+            }
+          });
+          (window as any).mermaid.contentLoaded();
+        }
+      };
+      document.head.appendChild(script);
+      
+      return () => {
+        if (document.head.contains(script)) {
+          document.head.removeChild(script);
+        }
+      };
+    }
+  }, []);
+
   return (
     <main>
       <div style={{ marginBottom: '2rem' }}>
@@ -15,95 +48,40 @@ export default function StripeArchitecturePage() {
 
       <div style={{ marginBottom: '3rem' }}>
         <h2>Payment Flow Diagram</h2>
-        <div style={{ 
-          padding: '2rem', 
-          border: '1px solid',
-          fontSize: '0.9rem',
-          fontFamily: 'monospace',
-          lineHeight: '1.8'
-        }}>
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>1. Client (Browser)</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div>User fills checkout form</div>
-              <div>Amount + Country + Payment Method</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>2. Surcharge Calculation (Client-side)</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div><code>hooks/useSurchargeCalculation.ts</code></div>
-              <div>→ Calls <code>lib/surcharge/calculator.ts</code></div>
-              <div>→ Returns surcharge amount + label</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>3. Create Payment Intent (API)</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div><code>POST /api/payments/create-intent</code></div>
-              <div>→ Validates amount, country, payment method</div>
-              <div>→ Calculates surcharge server-side (verification)</div>
-              <div>→ Creates Stripe PaymentIntent</div>
-              <div>→ Stores metadata (surcharge, country, method)</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>4. Stripe SDK (Server-side)</strong>
-              <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-                <div><code>lib/stripe.ts</code></div>
-                <div>→ Initializes Stripe with secret key</div>
-                <div>→ <code>stripe.paymentIntents.create()</code></div>
-                <div>→ Returns PaymentIntent with client_secret</div>
-                <div style={{ marginTop: '0.5rem' }}>↓</div>
-              </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>5. Client Receives Payment Intent</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div>PaymentIntent object with:</div>
-              <div>→ client_secret (for Stripe.js)</div>
-              <div>→ amount (base + surcharge)</div>
-              <div>→ metadata (surcharge details)</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>6. Stripe.js (Client-side)</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div>Stripe.js Elements or Checkout</div>
-              <div>→ Collects payment method details</div>
-              <div>→ Submits to Stripe securely</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.5rem' }}>
-            <strong>7. Confirm Payment (API)</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div><code>POST /api/payments/confirm</code></div>
-              <div>→ Confirms PaymentIntent with Stripe</div>
-              <div>→ Handles success/error responses</div>
-              <div>→ Stores payment metadata using efficient data structures</div>
-              <div style={{ marginTop: '0.5rem' }}>↓</div>
-            </div>
-          </div>
-
-          <div>
-            <strong>8. Payment Complete</strong>
-            <div style={{ marginLeft: '1rem', marginTop: '0.5rem' }}>
-              <div>Success response to client</div>
-              <div>→ Redirect to success page</div>
-              <div>→ Payment metadata stored</div>
-            </div>
-          </div>
+        <div 
+          ref={mermaidRef}
+          className="mermaid"
+          style={{ 
+            padding: '2rem', 
+            border: '1px solid',
+            minHeight: '500px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          {`flowchart TD
+    A["User fills checkout form<br/>Amount + Country + Payment Method"] --> B["Client: useSurchargeCalculation hook"]
+    B --> C["Client: lib/surcharge/calculator.ts<br/>Calculate surcharge in real-time"]
+    C --> D["Display fee breakdown to user"]
+    D --> E["User clicks Pay Now"]
+    E --> F["POST /api/payments/create-intent"]
+    F --> G["Server: Validate request"]
+    G --> H["Server: Calculate surcharge<br/>verification"]
+    H --> I["Server: lib/stripe.ts<br/>Initialize Stripe SDK"]
+    I --> J["Stripe: Create PaymentIntent<br/>with total amount + metadata"]
+    J --> K["Return client_secret to client"]
+    K --> L["Client: Stripe.js<br/>Collect payment method"]
+    L --> M["POST /api/payments/confirm"]
+    M --> N["Server: Confirm PaymentIntent"]
+    N --> O["Server: Store payment metadata<br/>using efficient data structures"]
+    O --> P["Payment Complete<br/>Success response"]
+    
+    style A fill:#e1f5ff
+    style J fill:#fff4e1
+    style P fill:#e8f5e9
+    style F fill:#f3e5f5
+    style M fill:#f3e5f5`}
         </div>
       </div>
 
@@ -301,4 +279,3 @@ hooks/useSurchargeCalculation.ts
     </main>
   );
 }
-
