@@ -60,43 +60,50 @@ export default function StripeArchitecturePage() {
             justifyContent: 'center'
           }}
         >
-          {`flowchart LR
-    subgraph Client["Client-Side"]
-        A["User fills form"] --> B["Calculate Surcharge<br/>useSurchargeCalculation"]
-        B --> C["Display Fee Breakdown"]
-        C --> D["User clicks Pay Now"]
-    end
+          {`flowchart TD
+    Start([User starts checkout]) --> Client1[User fills form<br/>Amount + Country + Method]
     
-    subgraph API1["API: Create Intent"]
-        E["POST /api/payments/create-intent"] --> F["Validate & Calculate"]
-        F --> G["Create PaymentIntent"]
-    end
+    Client1 --> Client2[Calculate Surcharge<br/>useSurchargeCalculation hook]
+    Client2 --> Client3[Display Fee Breakdown<br/>Real-time calculation]
+    Client3 --> Client4[User clicks Pay Now]
     
-    subgraph Stripe["Stripe Platform"]
-        H["PaymentIntent Created"] --> I["Return client_secret"]
-    end
+    Client4 --> API1[POST /api/payments/create-intent]
     
-    subgraph Client2["Client: Payment"]
-        J["Stripe.js collects<br/>payment method"] --> K["Submit to Stripe"]
-    end
+    API1 --> API2[Server: Validate request]
+    API2 --> API3[Server: Calculate surcharge<br/>verification]
+    API3 --> API4[lib/stripe.ts<br/>Initialize Stripe SDK]
+    API4 --> API5[Create PaymentIntent<br/>with metadata]
     
-    subgraph API2["API: Confirm"]
-        L["POST /api/payments/confirm"] --> M["Confirm PaymentIntent"]
-        M --> N["Store metadata"]
-    end
+    API5 --> Stripe1[Stripe Platform<br/>PaymentIntent created]
+    Stripe1 --> Stripe2[Return client_secret<br/>to client]
     
-    D --> E
-    G --> H
-    I --> J
-    K --> L
-    N --> O["Payment Complete ✓"]
+    Stripe2 --> Client5[Client: Stripe.js<br/>Collect payment method]
+    Client5 --> Client6[Submit payment details<br/>to Stripe]
     
-    style Client fill:#e3f2fd
-    style API1 fill:#f3e5f5
-    style Stripe fill:#fff3e0
+    Client6 --> API6[POST /api/payments/confirm]
+    API6 --> API7[Server: Confirm PaymentIntent]
+    API7 --> API8[Store payment metadata<br/>efficient data structures]
+    
+    API8 --> Success([Payment Complete ✓])
+    
+    style Start fill:#e1f5ff
+    style Client1 fill:#e3f2fd
     style Client2 fill:#e3f2fd
+    style Client3 fill:#e3f2fd
+    style Client4 fill:#e3f2fd
+    style Client5 fill:#e3f2fd
+    style Client6 fill:#e3f2fd
+    style API1 fill:#f3e5f5
     style API2 fill:#f3e5f5
-    style O fill:#e8f5e9`}
+    style API3 fill:#f3e5f5
+    style API4 fill:#f3e5f5
+    style API5 fill:#f3e5f5
+    style API6 fill:#f3e5f5
+    style API7 fill:#f3e5f5
+    style API8 fill:#f3e5f5
+    style Stripe1 fill:#fff3e0
+    style Stripe2 fill:#fff3e0
+    style Success fill:#e8f5e9`}
         </div>
       </div>
 
