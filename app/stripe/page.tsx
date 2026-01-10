@@ -1,10 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function StripeArchitecturePage() {
   const mermaidRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     if (typeof window !== 'undefined' && mermaidRef.current) {
@@ -16,7 +21,7 @@ export default function StripeArchitecturePage() {
             startOnLoad: true, 
             theme: 'default',
             flowchart: {
-              useMaxWidth: true,
+              useMaxWidth: false,
               htmlLabels: true,
               curve: 'basis'
             }
@@ -34,6 +39,42 @@ export default function StripeArchitecturePage() {
     }
   }, []);
 
+  const handleZoomIn = () => {
+    setScale((prev) => Math.min(prev + 0.2, 3));
+  };
+
+  const handleZoomOut = () => {
+    setScale((prev) => Math.max(prev - 0.2, 0.5));
+  };
+
+  const handleReset = () => {
+    setScale(1);
+    setPosition({ x: 0, y: 0 });
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button === 0) {
+      setIsDragging(true);
+      setDragStart({
+        x: e.clientX - position.x,
+        y: e.clientY - position.y,
+      });
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (isDragging) {
+      setPosition({
+        x: e.clientX - dragStart.x,
+        y: e.clientY - dragStart.y,
+      });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
   return (
     <main>
       <div style={{ marginBottom: '2rem' }}>
@@ -47,19 +88,70 @@ export default function StripeArchitecturePage() {
       </div>
 
       <div style={{ marginBottom: '3rem' }}>
-        <h2>Payment Flow Diagram</h2>
-        <div 
-          ref={mermaidRef}
-          className="mermaid"
-          style={{ 
-            padding: '2rem', 
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+          <h2 style={{ margin: 0 }}>Payment Flow Diagram</h2>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button
+              onClick={handleZoomIn}
+              style={{
+                padding: '0.5rem 1rem',
+                border: '1px solid',
+                cursor: 'pointer',
+                fontSize: '0.9rem'
+              }}
+            >
+              Zoom In +
+            </button>
+            <button
+              onClick={handleZoomOut}
+              style={{
+                padding: '0.5rem 1rem',
+                border: '1px solid',
+                cursor: 'pointer',
+                fontSize: '0.9rem'
+              }}
+            >
+              Zoom Out −
+            </button>
+            <button
+              onClick={handleReset}
+              style={{
+                padding: '0.5rem 1rem',
+                border: '1px solid',
+                cursor: 'pointer',
+                fontSize: '0.9rem'
+              }}
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+        <div
+          ref={containerRef}
+          style={{
             border: '1px solid',
-            minHeight: '500px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
+            overflow: 'hidden',
+            position: 'relative',
+            height: '600px',
+            cursor: isDragging ? 'grabbing' : 'grab',
+            userSelect: 'none'
           }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
         >
+          <div
+            ref={mermaidRef}
+            className="mermaid"
+            style={{
+              transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
+              transformOrigin: '0 0',
+              padding: '2rem',
+              minWidth: '100%',
+              transition: isDragging ? 'none' : 'transform 0.1s ease-out'
+            }}
+          >
           {`graph TB
     subgraph Presentation["Presentation Layer"]
         UI[Checkout Page<br/>app/checkout/page.tsx]
@@ -123,6 +215,10 @@ export default function StripeArchitecturePage() {
     style Integration fill:#fff3e0,stroke:#f57c00,stroke-width:2px
     style External fill:#ffebee,stroke:#c62828,stroke-width:2px
     style Data fill:#e8f5e9,stroke:#388e3c,stroke-width:2px`}
+          </div>
+        </div>
+        <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
+          <strong>Controls:</strong> Click and drag to pan • Use buttons to zoom • Reset to restore default view
         </div>
       </div>
 
