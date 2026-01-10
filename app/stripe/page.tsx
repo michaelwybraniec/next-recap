@@ -60,50 +60,69 @@ export default function StripeArchitecturePage() {
             justifyContent: 'center'
           }}
         >
-          {`flowchart TD
-    Start([User starts checkout]) --> Client1[User fills form<br/>Amount + Country + Method]
+          {`graph TB
+    subgraph Presentation["Presentation Layer"]
+        UI[Checkout Page<br/>app/checkout/page.tsx]
+        Fee[Fee Breakdown<br/>components/FeeBreakdown.tsx]
+        Country[Country Selector<br/>components/CountrySelector.tsx]
+        Payment[Payment Method Selector<br/>components/PaymentMethodSelector.tsx]
+        Hook[useSurchargeCalculation<br/>hooks/useSurchargeCalculation.ts]
+    end
     
-    Client1 --> Client2[Calculate Surcharge<br/>useSurchargeCalculation hook]
-    Client2 --> Client3[Display Fee Breakdown<br/>Real-time calculation]
-    Client3 --> Client4[User clicks Pay Now]
+    subgraph Application["Application Layer"]
+        API1[Create Intent API<br/>/api/payments/create-intent]
+        API2[Confirm Payment API<br/>/api/payments/confirm]
+        Calc[Surcharge Calculator<br/>lib/surcharge/calculator.ts]
+        Rules[Country Rules<br/>lib/surcharge/country-rules.ts]
+        Config[Payment Config<br/>lib/surcharge/config.ts]
+    end
     
-    Client4 --> API1[POST /api/payments/create-intent]
+    subgraph Integration["Integration Layer"]
+        StripeSDK[Stripe SDK<br/>lib/stripe.ts]
+        Errors[Error Handler<br/>lib/stripe/errors.ts]
+        Helpers[Stripe Helpers<br/>lib/stripe/helpers.ts]
+    end
     
-    API1 --> API2[Server: Validate request]
-    API2 --> API3[Server: Calculate surcharge<br/>verification]
-    API3 --> API4[lib/stripe.ts<br/>Initialize Stripe SDK]
-    API4 --> API5[Create PaymentIntent<br/>with metadata]
+    subgraph External["External Services"]
+        Stripe[Stripe Platform<br/>Payment Processing]
+    end
     
-    API5 --> Stripe1[Stripe Platform<br/>PaymentIntent created]
-    Stripe1 --> Stripe2[Return client_secret<br/>to client]
+    subgraph Data["Data Layer"]
+        Storage[Data Storage<br/>lib/data/storage.ts]
+        Loader[Data Loader<br/>lib/data/loader.ts]
+        Types[Type Definitions<br/>types/surcharge.ts<br/>types/payment-metadata.ts]
+    end
     
-    Stripe2 --> Client5[Client: Stripe.js<br/>Collect payment method]
-    Client5 --> Client6[Submit payment details<br/>to Stripe]
+    UI --> Fee
+    UI --> Country
+    UI --> Payment
+    UI --> Hook
+    Hook --> Calc
     
-    Client6 --> API6[POST /api/payments/confirm]
-    API6 --> API7[Server: Confirm PaymentIntent]
-    API7 --> API8[Store payment metadata<br/>efficient data structures]
+    UI -->|POST| API1
+    API1 --> Calc
+    API1 --> Rules
+    API1 --> Config
+    API1 --> StripeSDK
+    StripeSDK --> Stripe
+    StripeSDK --> Errors
+    StripeSDK --> Helpers
     
-    API8 --> Success([Payment Complete ✓])
+    UI -->|POST| API2
+    API2 --> StripeSDK
+    API2 --> Storage
+    Storage --> Loader
+    Storage --> Types
+    Loader --> Types
     
-    style Start fill:#e1f5ff
-    style Client1 fill:#e3f2fd
-    style Client2 fill:#e3f2fd
-    style Client3 fill:#e3f2fd
-    style Client4 fill:#e3f2fd
-    style Client5 fill:#e3f2fd
-    style Client6 fill:#e3f2fd
-    style API1 fill:#f3e5f5
-    style API2 fill:#f3e5f5
-    style API3 fill:#f3e5f5
-    style API4 fill:#f3e5f5
-    style API5 fill:#f3e5f5
-    style API6 fill:#f3e5f5
-    style API7 fill:#f3e5f5
-    style API8 fill:#f3e5f5
-    style Stripe1 fill:#fff3e0
-    style Stripe2 fill:#fff3e0
-    style Success fill:#e8f5e9`}
+    Calc --> Rules
+    Calc --> Config
+    
+    style Presentation fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Application fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Integration fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style External fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style Data fill:#e8f5e9,stroke:#388e3c,stroke-width:2px`}
         </div>
       </div>
 
