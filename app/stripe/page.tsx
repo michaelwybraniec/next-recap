@@ -187,16 +187,31 @@ export default function StripeArchitecturePage() {
     
     Step10 --> Step11[11. Stripe processes payment<br/>Charges the card]
     
-    Step11 --> Step12[12. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
+    Step11 --> Step12{Payment Result}
     
-    Step12 --> Step13[13. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
+    Step12 -->|Success| Step13[12a. Payment Succeeded<br/>Stripe.js returns success<br/>to client]
+    Step12 -->|Failed| Step16[12b. Payment Failed<br/>Stripe.js returns error<br/>to client]
     
-    Step11 --> Step14[14. Stripe sends webhooks<br/>Async payment status updates<br/>succeeded/failed events]
+    Step13 --> Step14[13. Client shows success<br/>Redirects or shows confirmation]
     
-    Step14 --> Step15[15. Server handles webhooks<br/>Update payment status]
+    Step13 --> Step15[14. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
     
-    Step13 --> End([Payment Complete])
-    Step15 --> End
+    Step15 --> Step17[15. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
+    
+    Step17 --> End([Payment Complete])
+    
+    Step16 --> Error([Payment Failed<br/>Show error to user])
+    
+    Note1[Note: Stripe also sends webhooks<br/>asynchronously for status updates<br/>These are handled separately]
+    
+    style Step12 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style Step13 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Step14 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Step15 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step16 fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style Step17 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Error fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style Note1 fill:#f5f5f5,stroke:#757575,stroke-width:1px,stroke-dasharray: 5 5
     
     style Start fill:#e1f5ff,stroke:#01579b,stroke-width:3px
     style Step1 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
