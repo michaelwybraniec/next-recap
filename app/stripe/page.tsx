@@ -250,6 +250,33 @@ export default function StripeArchitecturePage() {
             maxHeight: '800px',
             overflowY: 'auto'
           }}>
+            <h3 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1rem' }}>Color Legend</h3>
+            <div style={{ marginBottom: '1.5rem', padding: '0.75rem', border: '1px solid', fontSize: '0.8rem' }}>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#e3f2fd', border: '1px solid #1976d2', marginRight: '0.5rem' }}></span>
+                <strong>Blue:</strong> Client-Side Operations (Browser)
+              </div>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#f3e5f5', border: '1px solid #7b1fa2', marginRight: '0.5rem' }}></span>
+                <strong>Purple:</strong> Server-Side Operations (Next.js API)
+              </div>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#fff3e0', border: '1px solid #f57c00', marginRight: '0.5rem' }}></span>
+                <strong>Orange:</strong> Stripe Platform (External Service)
+              </div>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#e8f5e9', border: '1px solid #388e3c', marginRight: '0.5rem' }}></span>
+                <strong>Green:</strong> Success/Completion States
+              </div>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#ffebee', border: '1px solid #c62828', marginRight: '0.5rem' }}></span>
+                <strong>Red:</strong> Error/Failure States
+              </div>
+              <div style={{ marginBottom: '0.5rem' }}>
+                <span style={{ display: 'inline-block', width: '20px', height: '15px', background: '#fff9c4', border: '1px solid #f57f17', marginRight: '0.5rem' }}></span>
+                <strong>Yellow:</strong> Decision Points
+              </div>
+            </div>
             <h3 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1rem' }}>Step Details</h3>
             <div style={{ marginBottom: '1.5rem' }}>
               <strong>Step 1:</strong> User enters payment amount (EUR), selects country from dropdown, and chooses payment method (credit card, debit card, PayPal, cash, or bank transfer).
