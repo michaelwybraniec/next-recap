@@ -60,28 +60,43 @@ export default function StripeArchitecturePage() {
             justifyContent: 'center'
           }}
         >
-          {`flowchart TD
-    A["User fills checkout form<br/>Amount + Country + Payment Method"] --> B["Client: useSurchargeCalculation hook"]
-    B --> C["Client: lib/surcharge/calculator.ts<br/>Calculate surcharge in real-time"]
-    C --> D["Display fee breakdown to user"]
-    D --> E["User clicks Pay Now"]
-    E --> F["POST /api/payments/create-intent"]
-    F --> G["Server: Validate request"]
-    G --> H["Server: Calculate surcharge<br/>verification"]
-    H --> I["Server: lib/stripe.ts<br/>Initialize Stripe SDK"]
-    I --> J["Stripe: Create PaymentIntent<br/>with total amount + metadata"]
-    J --> K["Return client_secret to client"]
-    K --> L["Client: Stripe.js<br/>Collect payment method"]
-    L --> M["POST /api/payments/confirm"]
-    M --> N["Server: Confirm PaymentIntent"]
-    N --> O["Server: Store payment metadata<br/>using efficient data structures"]
-    O --> P["Payment Complete<br/>Success response"]
+          {`flowchart LR
+    subgraph Client["Client-Side"]
+        A["User fills form"] --> B["Calculate Surcharge<br/>useSurchargeCalculation"]
+        B --> C["Display Fee Breakdown"]
+        C --> D["User clicks Pay Now"]
+    end
     
-    style A fill:#e1f5ff
-    style J fill:#fff4e1
-    style P fill:#e8f5e9
-    style F fill:#f3e5f5
-    style M fill:#f3e5f5`}
+    subgraph API1["API: Create Intent"]
+        E["POST /api/payments/create-intent"] --> F["Validate & Calculate"]
+        F --> G["Create PaymentIntent"]
+    end
+    
+    subgraph Stripe["Stripe Platform"]
+        H["PaymentIntent Created"] --> I["Return client_secret"]
+    end
+    
+    subgraph Client2["Client: Payment"]
+        J["Stripe.js collects<br/>payment method"] --> K["Submit to Stripe"]
+    end
+    
+    subgraph API2["API: Confirm"]
+        L["POST /api/payments/confirm"] --> M["Confirm PaymentIntent"]
+        M --> N["Store metadata"]
+    end
+    
+    D --> E
+    G --> H
+    I --> J
+    K --> L
+    N --> O["Payment Complete ✓"]
+    
+    style Client fill:#e3f2fd
+    style API1 fill:#f3e5f5
+    style Stripe fill:#fff3e0
+    style Client2 fill:#e3f2fd
+    style API2 fill:#f3e5f5
+    style O fill:#e8f5e9`}
         </div>
       </div>
 
