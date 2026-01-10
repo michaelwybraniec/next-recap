@@ -165,74 +165,56 @@ export default function StripeArchitecturePage() {
             }}
           >
           {`graph TB
-    subgraph Client["Client-Side (Browser)"]
-        UI[Checkout Page<br/>app/checkout/page.tsx]
-        Components[UI Components<br/>FeeBreakdown, Selectors]
-        Hook[useSurchargeCalculation<br/>Real-time surcharge calc]
-        StripeJS[Stripe.js<br/>Payment method collection]
-    end
+    Start([User starts checkout]) --> Step1[1. User fills form<br/>Amount + Country + Payment Method]
     
-    subgraph Server["Server-Side (Next.js API)"]
-        API1[Create PaymentIntent<br/>/api/payments/create-intent]
-        API2[Confirm PaymentIntent<br/>/api/payments/confirm]
-        Calc[Surcharge Calculator<br/>lib/surcharge/calculator.ts]
-        Rules[Country Rules<br/>lib/surcharge/country-rules.ts]
-        Config[Payment Config<br/>lib/surcharge/config.ts]
-    end
+    Step1 --> Step2[2. Client calculates surcharge<br/>useSurchargeCalculation hook<br/>Real-time UX preview]
     
-    subgraph StripeLayer["Stripe Integration"]
-        StripeSDK[Stripe SDK<br/>lib/stripe.ts]
-        Errors[Error Handler<br/>lib/stripe/errors.ts]
-        Helpers[Stripe Helpers<br/>lib/stripe/helpers.ts]
-    end
+    Step2 --> Step3[3. User clicks Pay Now]
     
-    subgraph StripePlatform["Stripe Platform"]
-        StripeAPI[Stripe API<br/>Payment Processing]
-        Webhooks[Webhooks<br/>Payment status updates]
-    end
+    Step3 --> Step4[4. POST /api/payments/create-intent<br/>Server validates request]
     
-    subgraph DataLayer["Data Persistence"]
-        Storage[Data Storage<br/>lib/data/storage.ts]
-        Loader[Data Loader<br/>lib/data/loader.ts]
-        Types[Type Definitions<br/>types/surcharge.ts<br/>types/payment-metadata.ts]
-    end
+    Step4 --> Step5[5. Server calculates surcharge<br/>Verification for security<br/>lib/surcharge/calculator.ts]
     
-    UI --> Components
-    UI --> Hook
-    Hook --> Calc
+    Step5 --> Step6[6. Server creates PaymentIntent<br/>Stripe SDK creates intent<br/>with total amount + metadata]
     
-    UI -->|1. POST create-intent| API1
-    API1 --> Calc
-    API1 --> Rules
-    API1 --> Config
-    API1 --> StripeSDK
-    StripeSDK --> StripeAPI
-    StripeAPI -->|2. Returns client_secret| UI
+    Step6 --> Step7[7. Stripe returns client_secret<br/>to server]
     
-    UI -->|3. Stripe.js confirm| StripeJS
-    StripeJS -->|4. Direct to Stripe| StripeAPI
-    StripeAPI -->|5. Payment confirmed| StripeJS
+    Step7 --> Step8[8. Server returns client_secret<br/>to client]
     
-    UI -->|6. POST confirm| API2
-    API2 --> StripeSDK
-    API2 --> Storage
-    Storage --> Loader
-    Storage --> Types
-    Loader --> Types
+    Step8 --> Step9[9. Client: Stripe.js<br/>Collects payment method details<br/>Card number, expiry, etc.]
     
-    StripeAPI -->|7. Webhook events| Webhooks
-    Webhooks -.->|Async updates| Server
+    Step9 --> Step10[10. Client confirms payment<br/>Stripe.js confirms with Stripe API<br/>Direct client-to-Stripe]
     
-    Calc --> Rules
-    Calc --> Config
-    StripeSDK --> Errors
-    StripeSDK --> Helpers
+    Step10 --> Step11[11. Stripe processes payment<br/>Charges the card]
     
-    style Client fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Server fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style StripeLayer fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style StripePlatform fill:#ffebee,stroke:#c62828,stroke-width:2px
-    style DataLayer fill:#e8f5e9,stroke:#388e3c,stroke-width:2px`}
+    Step11 --> Step12[12. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
+    
+    Step12 --> Step13[13. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
+    
+    Step11 --> Step14[14. Stripe sends webhooks<br/>Async payment status updates<br/>succeeded/failed events]
+    
+    Step14 --> Step15[15. Server handles webhooks<br/>Update payment status]
+    
+    Step13 --> End([Payment Complete])
+    Step15 --> End
+    
+    style Start fill:#e1f5ff,stroke:#01579b,stroke-width:3px
+    style Step1 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Step2 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Step3 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Step4 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step5 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step6 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step7 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Step8 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step9 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Step10 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Step11 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Step12 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Step13 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Step14 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Step15 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style End fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px`}
           </div>
         </div>
         <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
