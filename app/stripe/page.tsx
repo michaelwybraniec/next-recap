@@ -174,69 +174,61 @@ export default function StripeArchitecturePage() {
           {`graph TB
     Start([User starts checkout]) --> Step1[1. User fills form<br/>Amount + Country + Payment Method]
     
-    Step1 --> Step2[2. Client calculates surcharge<br/>useSurchargeCalculation hook<br/>Real-time UX preview]
+    subgraph ClientInit["🔵 Client-Side: User Input & Calculation"]
+        direction TB
+        Step1 --> Step2[2. Client calculates surcharge<br/>useSurchargeCalculation hook<br/>Real-time UX preview]
+        Step2 --> Step3[3. User clicks Pay Now]
+    end
     
-    Step2 --> Step3[3. User clicks Pay Now]
+    subgraph ServerCreate["🟣 Server-Side: Create PaymentIntent"]
+        direction TB
+        Step3 --> Step4[4. POST /api/payments/create-intent<br/>Server validates request]
+        Step4 --> Step5[5. Server calculates surcharge<br/>Verification for security<br/>lib/surcharge/calculator.ts]
+        Step5 --> Step6[6. Server creates PaymentIntent<br/>Stripe SDK creates intent<br/>with total amount + metadata]
+        Step6 --> Step7[7. Stripe returns client_secret<br/>to server]
+        Step7 --> Step8[8. Server returns client_secret<br/>to client]
+    end
     
-    Step3 --> Step4[4. POST /api/payments/create-intent<br/>Server validates request]
+    subgraph ClientPayment["🔵 Client-Side: Payment Collection"]
+        direction TB
+        Step8 --> Step9[9. Client: Stripe.js<br/>Collects payment method details<br/>Card number, expiry, etc.]
+        Step9 --> Step10[10. Client confirms payment<br/>Stripe.js confirms with Stripe API<br/>Direct client-to-Stripe]
+    end
     
-    Step4 --> Step5[5. Server calculates surcharge<br/>Verification for security<br/>lib/surcharge/calculator.ts]
+    subgraph StripeProcess["🟠 Stripe Platform: Payment Processing"]
+        direction TB
+        Step10 --> Step11[11. Stripe processes payment<br/>Charges the card]
+        Step11 --> Step12{Payment Result}
+    end
     
-    Step5 --> Step6[6. Server creates PaymentIntent<br/>Stripe SDK creates intent<br/>with total amount + metadata]
+    subgraph SuccessFlow["🟢 Success Path"]
+        direction TB
+        Step12 -->|Success| Step13[12a. Payment Succeeded<br/>Stripe.js returns success<br/>to client]
+        Step13 --> Step14[13. Client shows success<br/>Redirects or shows confirmation]
+        Step13 --> Step15[14. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
+        Step15 --> Step17[15. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
+        Step17 --> End([Payment Complete])
+    end
     
-    Step6 --> Step7[7. Stripe returns client_secret<br/>to server]
-    
-    Step7 --> Step8[8. Server returns client_secret<br/>to client]
-    
-    Step8 --> Step9[9. Client: Stripe.js<br/>Collects payment method details<br/>Card number, expiry, etc.]
-    
-    Step9 --> Step10[10. Client confirms payment<br/>Stripe.js confirms with Stripe API<br/>Direct client-to-Stripe]
-    
-    Step10 --> Step11[11. Stripe processes payment<br/>Charges the card]
-    
-    Step11 --> Step12{Payment Result}
-    
-    Step12 -->|Success| Step13[12a. Payment Succeeded<br/>Stripe.js returns success<br/>to client]
-    Step12 -->|Failed| Step16[12b. Payment Failed<br/>Stripe.js returns error<br/>to client]
-    
-    Step13 --> Step14[13. Client shows success<br/>Redirects or shows confirmation]
-    
-    Step13 --> Step15[14. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
-    
-    Step15 --> Step17[15. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
-    
-    Step17 --> End([Payment Complete])
-    
-    Step16 --> Error([Payment Failed<br/>Show error to user])
+    subgraph FailureFlow["🔴 Failure Path"]
+        direction TB
+        Step12 -->|Failed| Step16[12b. Payment Failed<br/>Stripe.js returns error<br/>to client]
+        Step16 --> Error([Payment Failed<br/>Show error to user])
+    end
     
     Note1[Note: Stripe also sends webhooks<br/>asynchronously for status updates<br/>These are handled separately]
     
-    style Step12 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style Step13 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Step14 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Step15 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step16 fill:#ffebee,stroke:#c62828,stroke-width:2px
-    style Step17 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Error fill:#ffebee,stroke:#c62828,stroke-width:3px
-    style Note1 fill:#f5f5f5,stroke:#757575,stroke-width:1px,stroke-dasharray: 5 5
-    
+    style ClientInit fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style ServerCreate fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style ClientPayment fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style StripeProcess fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    style SuccessFlow fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
+    style FailureFlow fill:#ffebee,stroke:#c62828,stroke-width:3px
     style Start fill:#e1f5ff,stroke:#01579b,stroke-width:3px
-    style Step1 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Step2 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Step3 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Step4 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step5 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step6 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step7 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Step8 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step9 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Step10 fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Step11 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Step12 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Step13 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Step14 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Step15 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style End fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px`}
+    style Step12 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style End fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
+    style Error fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style Note1 fill:#f5f5f5,stroke:#757575,stroke-width:1px,stroke-dasharray: 5 5`}
           </div>
         </div>
         <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
