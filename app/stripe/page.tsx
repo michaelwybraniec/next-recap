@@ -132,6 +132,13 @@ export default function StripeArchitecturePage() {
             </button>
           </div>
         </div>
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1fr 300px', 
+          gap: '1rem',
+          marginBottom: '1rem'
+        }}>
+          <div>
         <div
           ref={containerRef}
           style={{
@@ -234,6 +241,71 @@ export default function StripeArchitecturePage() {
         </div>
         <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
           <strong>Controls:</strong> Click and drag to pan • Use buttons to zoom • Reset to restore default view
+        </div>
+          </div>
+          <div style={{ 
+            padding: '1rem', 
+            border: '1px solid',
+            fontSize: '0.85rem',
+            maxHeight: '800px',
+            overflowY: 'auto'
+          }}>
+            <h3 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1rem' }}>Step Details</h3>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 1:</strong> User enters payment amount (EUR), selects country from dropdown, and chooses payment method (credit card, debit card, PayPal, cash, or bank transfer).
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 2:</strong> Client-side hook (useSurchargeCalculation) calculates surcharge in real-time as user changes inputs. Uses lib/surcharge/calculator.ts. Provides instant UX feedback.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 3:</strong> User reviews fee breakdown showing base amount, surcharge, and total. Clicks "Pay Now" button to proceed.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 4:</strong> Client sends POST request to /api/payments/create-intent with amount, paymentMethod, and countryCode. Server validates all required fields.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 5:</strong> Server recalculates surcharge using lib/surcharge/calculator.ts for security verification. Checks country rules and payment method config. This prevents client-side manipulation.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 6:</strong> Server initializes Stripe SDK (lib/stripe.ts) and calls stripe.paymentIntents.create() with total amount (base + surcharge) in cents, currency, and metadata (surcharge details, country, payment method).
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 7:</strong> Stripe API creates PaymentIntent and returns client_secret. This is a secure token that allows the client to confirm payment without exposing server credentials.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 8:</strong> Server returns client_secret, paymentIntentId, and metadata to the client. Client stores paymentIntentId for later confirmation.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 9:</strong> Client loads Stripe.js library and uses Stripe Elements or Checkout to collect payment method details (card number, expiry, CVC). This happens securely in the browser, never touching our server.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 10:</strong> Client calls Stripe.js confirmPayment() method with client_secret and payment method. This sends payment details directly to Stripe (PCI compliant), not through our server.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 11:</strong> Stripe processes the payment: validates card, checks funds, performs 3D Secure if required, and charges the card. Returns success or failure status.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 12:</strong> Decision point - Stripe returns payment result. If succeeded: status = "succeeded", if failed: error object with reason (insufficient funds, declined, etc.).
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 12a (Success):</strong> Payment succeeded. Stripe.js returns PaymentIntent object with status "succeeded". Client receives confirmation immediately.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 13:</strong> Client shows success message to user, redirects to success page, or displays confirmation. User sees payment was successful.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 14:</strong> Client sends POST to /api/payments/confirm with paymentIntentId. Server retrieves confirmed PaymentIntent from Stripe and stores payment metadata.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 15:</strong> Server uses lib/data/storage.ts to persist payment metadata using efficient data structures. Stores order details, surcharge info, customer data, and timestamps.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Step 12b (Failure):</strong> Payment failed. Stripe.js returns error (card declined, insufficient funds, expired card, etc.). Client displays error message to user.
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <strong>Webhooks (Async):</strong> Stripe sends webhook events (payment_intent.succeeded, payment_intent.payment_failed) to server endpoint. Used for async status updates, reconciliation, and handling edge cases where client confirmation might fail.
+            </div>
+          </div>
         </div>
       </div>
 
