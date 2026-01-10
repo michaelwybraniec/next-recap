@@ -19,18 +19,65 @@ export default function StripeArchitecturePage() {
         if ((window as any).mermaid) {
           (window as any).mermaid.initialize({ 
             startOnLoad: true, 
-            theme: 'default',
+            theme: 'base',
+            themeVariables: {
+              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+              fontSize: '14px',
+              primaryColor: '#ffffff',
+              primaryTextColor: '#333333',
+              primaryBorderColor: '#1976d2',
+              lineColor: '#666666',
+              secondaryColor: '#f5f5f5',
+              tertiaryColor: '#e3f2fd',
+              background: '#ffffff',
+              mainBkg: '#ffffff',
+              secondBkg: '#f5f5f5',
+              textColor: '#333333',
+              edgeLabelBackground: '#ffffff',
+              clusterBkg: '#f5f5f5',
+              clusterBorder: '#1976d2',
+              defaultLinkColor: '#666666',
+              titleColor: '#1976d2',
+              border1: '#1976d2',
+              border2: '#7b1fa2',
+              noteBkgColor: '#fff9c4',
+              noteTextColor: '#333333',
+              noteBorderColor: '#f57f17',
+              actorBorder: '#1976d2',
+              actorBkg: '#e3f2fd',
+              actorTextColor: '#333333',
+              actorLineColor: '#1976d2',
+              signalColor: '#333333',
+              signalTextColor: '#333333',
+              labelBoxBkgColor: '#ffffff',
+              labelBoxBorderColor: '#1976d2',
+              labelTextColor: '#333333',
+              loopTextColor: '#333333',
+              activationBorderColor: '#1976d2',
+              activationBkgColor: '#e3f2fd',
+              sequenceNumberColor: '#ffffff',
+              sectionBkgColor: '#f5f5f5',
+              altSectionBkgColor: '#ffffff',
+              excludeBkgColor: '#ffffff',
+              sectionBorderColor: '#1976d2',
+              altSectionBorderColor: '#7b1fa2',
+              excludeBorderColor: '#c62828',
+              cScale0: '#e3f2fd',
+              cScale1: '#f3e5f5',
+              cScale2: '#fff3e0',
+              cScale3: '#e8f5e9',
+              cScale4: '#ffebee'
+            },
             flowchart: {
               useMaxWidth: true,
               htmlLabels: true,
               curve: 'basis',
-              padding: 20,
-              nodeSpacing: 50,
-              rankSpacing: 80
+              padding: 25,
+              nodeSpacing: 60,
+              rankSpacing: 100,
+              diagramPadding: 20
             },
-            themeVariables: {
-              fontSize: '14px'
-            }
+            securityLevel: 'loose'
           });
           (window as any).mermaid.contentLoaded();
         }
@@ -172,63 +219,63 @@ export default function StripeArchitecturePage() {
             }}
           >
           {`graph TB
-    Start([User starts checkout]) --> Step1[1. User fills form<br/>Amount + Country + Payment Method]
+    Start([✨ User starts checkout]) --> Step1["📝 1. User fills form<br/><small>Amount + Country + Payment Method</small>"]
     
     subgraph ClientInit["🔵 Client-Side: User Input & Calculation"]
         direction TB
-        Step1 --> Step2[2. Client calculates surcharge<br/>useSurchargeCalculation hook<br/>Real-time UX preview]
-        Step2 --> Step3[3. User clicks Pay Now]
+        Step1 --> Step2["⚡ 2. Client calculates surcharge<br/><small>useSurchargeCalculation hook<br/>Real-time UX preview</small>"]
+        Step2 --> Step3["👆 3. User clicks Pay Now"]
     end
     
     subgraph ServerCreate["🟣 Server-Side: Create PaymentIntent"]
         direction TB
-        Step3 --> Step4[4. POST /api/payments/create-intent<br/>Server validates request]
-        Step4 --> Step5[5. Server calculates surcharge<br/>Verification for security<br/>lib/surcharge/calculator.ts]
-        Step5 --> Step6[6. Server creates PaymentIntent<br/>Stripe SDK creates intent<br/>with total amount + metadata]
-        Step6 --> Step7[7. Stripe returns client_secret<br/>to server]
-        Step7 --> Step8[8. Server returns client_secret<br/>to client]
+        Step3 --> Step4["📤 4. POST /api/payments/create-intent<br/><small>Server validates request</small>"]
+        Step4 --> Step5["🔒 5. Server calculates surcharge<br/><small>Verification for security<br/>lib/surcharge/calculator.ts</small>"]
+        Step5 --> Step6["💳 6. Server creates PaymentIntent<br/><small>Stripe SDK creates intent<br/>with total amount + metadata</small>"]
+        Step6 --> Step7["🔑 7. Stripe returns client_secret<br/><small>to server</small>"]
+        Step7 --> Step8["📥 8. Server returns client_secret<br/><small>to client</small>"]
     end
     
     subgraph ClientPayment["🔵 Client-Side: Payment Collection"]
         direction TB
-        Step8 --> Step9[9. Client: Stripe.js<br/>Collects payment method details<br/>Card number, expiry, etc.]
-        Step9 --> Step10[10. Client confirms payment<br/>Stripe.js confirms with Stripe API<br/>Direct client-to-Stripe]
+        Step8 --> Step9["💳 9. Client: Stripe.js<br/><small>Collects payment method details<br/>Card number, expiry, etc.</small>"]
+        Step9 --> Step10["✅ 10. Client confirms payment<br/><small>Stripe.js confirms with Stripe API<br/>Direct client-to-Stripe</small>"]
     end
     
     subgraph StripeProcess["🟠 Stripe Platform: Payment Processing"]
         direction TB
-        Step10 --> Step11[11. Stripe processes payment<br/>Charges the card]
-        Step11 --> Step12{Payment Result}
+        Step10 --> Step11["⚙️ 11. Stripe processes payment<br/><small>Charges the card</small>"]
+        Step11 --> Step12{"❓ Payment Result"}
     end
     
     subgraph SuccessFlow["🟢 Success Path"]
         direction TB
-        Step12 -->|Success| Step13[12a. Payment Succeeded<br/>Stripe.js returns success<br/>to client]
-        Step13 --> Step14[13. Client shows success<br/>Redirects or shows confirmation]
-        Step13 --> Step15[14. Client notifies server<br/>POST /api/payments/confirm<br/>Store payment metadata]
-        Step15 --> Step17[15. Server stores data<br/>lib/data/storage.ts<br/>Payment metadata persisted]
-        Step17 --> End([Payment Complete])
+        Step12 -->|"✅ Success"| Step13["🎉 12a. Payment Succeeded<br/><small>Stripe.js returns success<br/>to client</small>"]
+        Step13 --> Step14["👀 13. Client shows success<br/><small>Redirects or shows confirmation</small>"]
+        Step13 --> Step15["💾 14. Client notifies server<br/><small>POST /api/payments/confirm<br/>Store payment metadata</small>"]
+        Step15 --> Step17["🗄️ 15. Server stores data<br/><small>lib/data/storage.ts<br/>Payment metadata persisted</small>"]
+        Step17 --> End(["🎊 Payment Complete"])
     end
     
     subgraph FailureFlow["🔴 Failure Path"]
         direction TB
-        Step12 -->|Failed| Step16[12b. Payment Failed<br/>Stripe.js returns error<br/>to client]
-        Step16 --> Error([Payment Failed<br/>Show error to user])
+        Step12 -->|"❌ Failed"| Step16["⚠️ 12b. Payment Failed<br/><small>Stripe.js returns error<br/>to client</small>"]
+        Step16 --> Error(["🚫 Payment Failed<br/><small>Show error to user</small>"])
     end
     
-    Note1[Note: Stripe also sends webhooks<br/>asynchronously for status updates<br/>These are handled separately]
+    Note1["ℹ️ Note: Stripe also sends webhooks<br/>asynchronously for status updates<br/>These are handled separately"]
     
-    style ClientInit fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
-    style ServerCreate fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
-    style ClientPayment fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
-    style StripeProcess fill:#fff3e0,stroke:#f57c00,stroke-width:3px
-    style SuccessFlow fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
-    style FailureFlow fill:#ffebee,stroke:#c62828,stroke-width:3px
-    style Start fill:#e1f5ff,stroke:#01579b,stroke-width:3px
-    style Step12 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style End fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
-    style Error fill:#ffebee,stroke:#c62828,stroke-width:3px
-    style Note1 fill:#f5f5f5,stroke:#757575,stroke-width:1px,stroke-dasharray: 5 5`}
+    style ClientInit fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,stroke-dasharray: 0
+    style ServerCreate fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,stroke-dasharray: 0
+    style ClientPayment fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,stroke-dasharray: 0
+    style StripeProcess fill:#fff3e0,stroke:#f57c00,stroke-width:3px,stroke-dasharray: 0
+    style SuccessFlow fill:#e8f5e9,stroke:#388e3c,stroke-width:3px,stroke-dasharray: 0
+    style FailureFlow fill:#ffebee,stroke:#c62828,stroke-width:3px,stroke-dasharray: 0
+    style Start fill:#e1f5ff,stroke:#01579b,stroke-width:3px,color:#01579b
+    style Step12 fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#f57f17
+    style End fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px,color:#2e7d32
+    style Error fill:#ffebee,stroke:#c62828,stroke-width:3px,color:#c62828
+    style Note1 fill:#f5f5f5,stroke:#757575,stroke-width:2px,stroke-dasharray: 5 5,color:#757575`}
           </div>
         </div>
         <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
