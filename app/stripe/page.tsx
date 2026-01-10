@@ -21,9 +21,15 @@ export default function StripeArchitecturePage() {
             startOnLoad: true, 
             theme: 'default',
             flowchart: {
-              useMaxWidth: false,
+              useMaxWidth: true,
               htmlLabels: true,
-              curve: 'basis'
+              curve: 'basis',
+              padding: 20,
+              nodeSpacing: 50,
+              rankSpacing: 80
+            },
+            themeVariables: {
+              fontSize: '14px'
             }
           });
           (window as any).mermaid.contentLoaded();
@@ -130,9 +136,11 @@ export default function StripeArchitecturePage() {
           ref={containerRef}
           style={{
             border: '1px solid',
-            overflow: 'hidden',
+            overflow: 'auto',
             position: 'relative',
-            height: '600px',
+            minHeight: '600px',
+            maxHeight: '800px',
+            width: '100%',
             cursor: isDragging ? 'grabbing' : 'grab',
             userSelect: 'none'
           }}
@@ -148,7 +156,11 @@ export default function StripeArchitecturePage() {
               transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
               transformOrigin: '0 0',
               padding: '2rem',
-              minWidth: '100%',
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               transition: isDragging ? 'none' : 'transform 0.1s ease-out'
             }}
           >
