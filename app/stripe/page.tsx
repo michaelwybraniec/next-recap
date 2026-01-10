@@ -153,68 +153,74 @@ export default function StripeArchitecturePage() {
             }}
           >
           {`graph TB
-    subgraph Presentation["Presentation Layer"]
+    subgraph Client["Client-Side (Browser)"]
         UI[Checkout Page<br/>app/checkout/page.tsx]
-        Fee[Fee Breakdown<br/>components/FeeBreakdown.tsx]
-        Country[Country Selector<br/>components/CountrySelector.tsx]
-        Payment[Payment Method Selector<br/>components/PaymentMethodSelector.tsx]
-        Hook[useSurchargeCalculation<br/>hooks/useSurchargeCalculation.ts]
+        Components[UI Components<br/>FeeBreakdown, Selectors]
+        Hook[useSurchargeCalculation<br/>Real-time surcharge calc]
+        StripeJS[Stripe.js<br/>Payment method collection]
     end
     
-    subgraph Application["Application Layer"]
-        API1[Create Intent API<br/>/api/payments/create-intent]
-        API2[Confirm Payment API<br/>/api/payments/confirm]
+    subgraph Server["Server-Side (Next.js API)"]
+        API1[Create PaymentIntent<br/>/api/payments/create-intent]
+        API2[Confirm PaymentIntent<br/>/api/payments/confirm]
         Calc[Surcharge Calculator<br/>lib/surcharge/calculator.ts]
         Rules[Country Rules<br/>lib/surcharge/country-rules.ts]
         Config[Payment Config<br/>lib/surcharge/config.ts]
     end
     
-    subgraph Integration["Integration Layer"]
+    subgraph StripeLayer["Stripe Integration"]
         StripeSDK[Stripe SDK<br/>lib/stripe.ts]
         Errors[Error Handler<br/>lib/stripe/errors.ts]
         Helpers[Stripe Helpers<br/>lib/stripe/helpers.ts]
     end
     
-    subgraph External["External Services"]
-        Stripe[Stripe Platform<br/>Payment Processing]
+    subgraph StripePlatform["Stripe Platform"]
+        StripeAPI[Stripe API<br/>Payment Processing]
+        Webhooks[Webhooks<br/>Payment status updates]
     end
     
-    subgraph Data["Data Layer"]
+    subgraph DataLayer["Data Persistence"]
         Storage[Data Storage<br/>lib/data/storage.ts]
         Loader[Data Loader<br/>lib/data/loader.ts]
         Types[Type Definitions<br/>types/surcharge.ts<br/>types/payment-metadata.ts]
     end
     
-    UI --> Fee
-    UI --> Country
-    UI --> Payment
+    UI --> Components
     UI --> Hook
     Hook --> Calc
     
-    UI -->|POST| API1
+    UI -->|1. POST create-intent| API1
     API1 --> Calc
     API1 --> Rules
     API1 --> Config
     API1 --> StripeSDK
-    StripeSDK --> Stripe
-    StripeSDK --> Errors
-    StripeSDK --> Helpers
+    StripeSDK --> StripeAPI
+    StripeAPI -->|2. Returns client_secret| UI
     
-    UI -->|POST| API2
+    UI -->|3. Stripe.js confirm| StripeJS
+    StripeJS -->|4. Direct to Stripe| StripeAPI
+    StripeAPI -->|5. Payment confirmed| StripeJS
+    
+    UI -->|6. POST confirm| API2
     API2 --> StripeSDK
     API2 --> Storage
     Storage --> Loader
     Storage --> Types
     Loader --> Types
     
+    StripeAPI -->|7. Webhook events| Webhooks
+    Webhooks -.->|Async updates| Server
+    
     Calc --> Rules
     Calc --> Config
+    StripeSDK --> Errors
+    StripeSDK --> Helpers
     
-    style Presentation fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Application fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Integration fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style External fill:#ffebee,stroke:#c62828,stroke-width:2px
-    style Data fill:#e8f5e9,stroke:#388e3c,stroke-width:2px`}
+    style Client fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    style Server fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style StripeLayer fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style StripePlatform fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style DataLayer fill:#e8f5e9,stroke:#388e3c,stroke-width:2px`}
           </div>
         </div>
         <div style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
